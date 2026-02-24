@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🌟 楠楠的星辰小游戏</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@300;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --night-deep: #0a0e27;
+    --night-mid: #141852;
+    --star-gold: #ffd475;
+    --star-pink: #ff9ecd;
+    --star-blue: #7ec8e3;
+    --petal-pink: #ffb7c5;
+    --soft-white: #f0e6ff;
+    --accent-warm: #ff6b9d;
+  }
+
+  body {
+    font-family: 'Noto Serif SC', serif;
+    background: var(--night-deep);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* ===== Welcome Screen ===== */
+  #welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 50% 30%, #1a1f5e 0%, #0a0e27 70%);
+    animation: welcomeBg 8s ease-in-out infinite;
+  }
+
+  @keyframes welcomeBg {
+    0%, 100% { background: radial-gradient(ellipse at 50% 30%, #1a1f5e 0%, #0a0e27 70%); }
+    50% { background: radial-gradient(ellipse at 50% 40%, #231a5e 0%, #0a0e27 70%); }
+  }
+
+  .welcome-stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .welcome-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  .welcome-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: var(--star-gold);
+    text-shadow: 0 0 30px rgba(255, 212, 117, 0.5), 0 0 60px rgba(255, 212, 117, 0.2);
+    text-align: center;
+    animation: titleFloat 3s ease-in-out infinite;
+    z-index: 1;
+    line-height: 1.4;
+  }
+
+  @keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .welcome-subtitle {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(0.9rem, 3vw, 1.3rem);
+    color: var(--petal-pink);
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeInUp 1.5s ease 0.8s forwards;
+    z-index: 1;
+    text-align: center;
+    line-height: 1.8;
+    padding: 0 20px;
+  }
+
+  .welcome-poem {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+    color: rgba(240, 230, 255, 0.6);
+    margin-top: 30px;
+    opacity: 0;
+    animation: fadeInUp 1.5s ease 1.6s forwards;
+    z-index: 1;
+    text-align: center;
+    line-height: 2;
+    padding: 0 20px;
+    font-style: italic;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .start-btn {
+    margin-top: 50px;
+    padding: 16px 48px;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    color: var(--night-deep);
+    background: linear-gradient(135deg, var(--star-gold), #ffe0a0);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeInUp 1.5s ease 2.4s forwards;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 25px rgba(255, 212, 117, 0.4);
+    letter-spacing: 4px;
+  }
+
+  .start-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 35px rgba(255, 212, 117, 0.6);
+  }
+
+  .start-btn:active { transform: scale(0.98); }
+
+  /* ===== Game Canvas ===== */
+  #game-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, #1a1f5e 0%, var(--night-deep) 60%);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ===== HUD ===== */
+  #hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    background: linear-gradient(to bottom, rgba(10, 14, 39, 0.8), transparent);
+  }
+
+  .hud-item {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(1rem, 3.5vw, 1.4rem);
+    color: var(--soft-white);
+    text-shadow: 0 0 10px rgba(126, 200, 227, 0.5);
+  }
+
+  .score-num {
+    color: var(--star-gold);
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+  }
+
+  .combo-display {
+    color: var(--star-pink);
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+    transition: all 0.3s;
+  }
+
+  .combo-display.active {
+    animation: comboPop 0.4s ease;
+  }
+
+  @keyframes comboPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); color: #fff; }
+    100% { transform: scale(1); }
+  }
+
+  /* ===== Timer Bar ===== */
+  #timer-bar-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    z-index: 10;
+  }
+
+  #timer-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--star-pink), var(--star-gold), var(--star-blue));
+    transition: width 0.1s linear;
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 0 10px rgba(255, 212, 117, 0.5);
+  }
+
+  /* ===== Result Screen ===== */
+  #result-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 50% 30%, #1a1f5e 0%, #0a0e27 70%);
+  }
+
+  .result-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(2.5rem, 9vw, 5rem);
+    color: var(--star-gold);
+    text-shadow: 0 0 40px rgba(255, 212, 117, 0.6);
+    animation: titleFloat 3s ease-in-out infinite;
+    text-align: center;
+  }
+
+  .result-score {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    color: var(--petal-pink);
+    margin-top: 15px;
+    animation: fadeInUp 1s ease 0.3s both;
+  }
+
+  .result-msg {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+    color: var(--soft-white);
+    margin-top: 25px;
+    text-align: center;
+    line-height: 2;
+    padding: 0 30px;
+    max-width: 500px;
+    animation: fadeInUp 1s ease 0.6s both;
+    opacity: 0;
+  }
+
+  .result-rank {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(1rem, 3.5vw, 1.5rem);
+    margin-top: 20px;
+    padding: 10px 30px;
+    border-radius: 30px;
+    animation: fadeInUp 1s ease 0.9s both;
+    opacity: 0;
+  }
+
+  .rank-sss {
+    color: var(--star-gold);
+    background: rgba(255, 212, 117, 0.15);
+    border: 1px solid rgba(255, 212, 117, 0.3);
+  }
+
+  .rank-ss {
+    color: var(--star-pink);
+    background: rgba(255, 158, 205, 0.15);
+    border: 1px solid rgba(255, 158, 205, 0.3);
+  }
+
+  .result-btns {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    animation: fadeInUp 1s ease 1.2s both;
+    opacity: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .result-btn {
+    padding: 12px 36px;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 2px;
+  }
+
+  .btn-replay {
+    color: var(--night-deep);
+    background: linear-gradient(135deg, var(--star-gold), #ffe0a0);
+    box-shadow: 0 4px 20px rgba(255, 212, 117, 0.4);
+  }
+
+  .btn-replay:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 30px rgba(255, 212, 117, 0.6);
+  }
+
+  /* ===== Floating Score Text ===== */
+  .float-score {
+    position: fixed;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 1.8rem;
+    pointer-events: none;
+    z-index: 50;
+    animation: floatUp 1s ease forwards;
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-80px) scale(1.3); }
+  }
+
+  /* ===== Catch Flash ===== */
+  .catch-flash {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    animation: flashPulse 0.5s ease forwards;
+  }
+
+  @keyframes flashPulse {
+    0% { opacity: 0.8; transform: scale(0.3); }
+    100% { opacity: 0; transform: scale(2); }
+  }
+
+  /* ===== Petal rain ===== */
+  .petal {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: var(--petal-pink);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 2;
+    animation: petalFall linear forwards;
+  }
+
+  @keyframes petalFall {
+    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.7; }
+    100% { transform: translateY(100vh) rotate(360deg) translateX(80px); opacity: 0; }
+  }
+
+  /* ===== Mobile Touch Area ===== */
+  @media (max-width: 768px) {
+    #hud { padding: 10px 15px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Welcome Screen -->
+<div id="welcome-screen">
+  <div class="welcome-stars" id="welcome-stars-container"></div>
+  <div class="welcome-title">摘星予你</div>
+  <div class="welcome-subtitle">
+    楠楠，这是一个专属于你的小游戏<br>
+    点击天空中坠落的星星，收集属于你的星辰✨
+  </div>
+  <div class="welcome-poem">
+    "危楼高百尺，手可摘星辰"<br>
+    — 既然你想要星星，便为你摘来整片星空
+  </div>
+  <button class="start-btn" onclick="startGame()">✦ 开始摘星 ✦</button>
+</div>
+
+<!-- Game -->
+<div id="game-container">
+  <canvas id="game-canvas"></canvas>
+  <div id="hud">
+    <div class="hud-item">星辰 <span class="score-num" id="score">0</span></div>
+    <div class="hud-item combo-display" id="combo"></div>
+    <div class="hud-item">✦ <span id="time-left">30</span>s</div>
+  </div>
+  <div id="timer-bar-container">
+    <div id="timer-bar" style="width:100%"></div>
+  </div>
+</div>
+
+<!-- Result Screen -->
+<div id="result-screen">
+  <div class="welcome-stars" id="result-stars-container"></div>
+  <div class="result-title" id="result-title"></div>
+  <div class="result-score" id="result-score"></div>
+  <div class="result-msg" id="result-msg"></div>
+  <div class="result-rank" id="result-rank"></div>
+  <div class="result-btns">
+    <button class="result-btn btn-replay" onclick="restartGame()">✦ 再摘一次 ✦</button>
+  </div>
+</div>
+
+<script>
+// ===== Welcome Stars =====
+function createWelcomeStars(containerId, count = 80) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'welcome-star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    s.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    if (Math.random() > 0.7) {
+      s.style.width = '4px';
+      s.style.height = '4px';
+      s.style.background = Math.random() > 0.5 ? '#ffd475' : '#ff9ecd';
+    }
+    c.appendChild(s);
+  }
+}
+createWelcomeStars('welcome-stars-container');
+
+// ===== Game State =====
+const canvas = document.getElementById('game-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, dpr;
+let score = 0;
+let combo = 0;
+let maxCombo = 0;
+let gameDuration = 35; // seconds - generous time
+let timeLeft = gameDuration;
+let gameRunning = false;
+let stars = [];
+let bgStars = [];
+let particles = [];
+let lastTime = 0;
+let timerInterval;
+let spawnTimer = 0;
+let difficultyTimer = 0;
+let catchCount = 0;
+let missCount = 0;
+
+// Secret sauce: game is rigged to be easy and fun
+// Stars fall slowly, hitboxes are generous, scoring is encouraging
+const config = {
+  starBaseSpeed: 60,       // very slow fall speed
+  starMaxSpeed: 100,
+  hitboxBonus: 25,         // extra hitbox radius (generous!)
+  spawnRate: 0.7,          // seconds between spawns (starts frequent)
+  maxStars: 8,
+  starMinSize: 22,
+  starMaxSize: 40,
+  // "Rubber banding" - if player misses a few, stars slow down
+  rubberBandFactor: 0.7,
+};
+
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ===== Background Stars =====
+function initBgStars() {
+  bgStars = [];
+  for (let i = 0; i < 120; i++) {
+    bgStars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.5 + 0.5,
+      twinkleSpeed: Math.random() * 2 + 1,
+      twinkleOffset: Math.random() * Math.PI * 2,
+      color: Math.random() > 0.8 ? (Math.random() > 0.5 ? '#ffd475' : '#ff9ecd') : '#ffffff'
+    });
+  }
+}
+
+function drawBgStars(t) {
+  bgStars.forEach(s => {
+    const alpha = 0.3 + 0.5 * Math.sin(t * s.twinkleSpeed + s.twinkleOffset);
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.color;
+    ctx.globalAlpha = alpha;
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+}
+
+// ===== Star Types =====
+const starTypes = [
+  { name: 'gold',   color: '#ffd475', glow: 'rgba(255,212,117,0.4)', points: 10, emoji: '⭐' },
+  { name: 'pink',   color: '#ff9ecd', glow: 'rgba(255,158,205,0.4)', points: 15, emoji: '🌸' },
+  { name: 'blue',   color: '#7ec8e3', glow: 'rgba(126,200,227,0.4)', points: 12, emoji: '💫' },
+  { name: 'heart',  color: '#ff6b9d', glow: 'rgba(255,107,157,0.4)', points: 20, emoji: '💖' },
+  { name: 'moon',   color: '#ffe0a0', glow: 'rgba(255,224,160,0.4)', points: 25, emoji: '🌙' },
+];
+
+function createStar() {
+  // Weighted random - hearts and moons are special/rarer
+  const weights = [35, 25, 25, 10, 5];
+  let roll = Math.random() * 100;
+  let typeIdx = 0;
+  for (let i = 0; i < weights.length; i++) {
+    roll -= weights[i];
+    if (roll <= 0) { typeIdx = i; break; }
+  }
+
+  const type = starTypes[typeIdx];
+  const size = config.starMinSize + Math.random() * (config.starMaxSize - config.starMinSize);
+
+  // Rubber banding: if missed a lot recently, slow down stars
+  let speedMult = 1;
+  if (missCount > 3) speedMult = config.rubberBandFactor;
+  if (missCount > 6) speedMult = 0.5;
+
+  const speed = (config.starBaseSpeed + Math.random() * 30) * speedMult;
+
+  // Slight horizontal drift for visual interest
+  const drift = (Math.random() - 0.5) * 30;
+
+  return {
+    x: 40 + Math.random() * (W - 80),
+    y: -size,
+    size,
+    speed,
+    drift,
+    type,
+    rotation: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 2,
+    pulse: Math.random() * Math.PI * 2,
+    alive: true,
+  };
+}
+
+// ===== Draw Star Shape =====
+function drawStarShape(cx, cy, size, rotation, type, pulse) {
+  const glow = 8 + 3 * Math.sin(pulse);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rotation);
+
+  // Glow
+  ctx.shadowColor = type.glow;
+  ctx.shadowBlur = glow + size * 0.5;
+
+  if (type.name === 'heart') {
+    drawHeart(0, 0, size * 0.6);
+    ctx.fillStyle = type.color;
+    ctx.fill();
+  } else if (type.name === 'moon') {
+    drawMoon(0, 0, size * 0.5);
+    ctx.fillStyle = type.color;
+    ctx.fill();
+  } else {
+    // 5-pointed star
+    const spikes = 5;
+    const outerR = size * 0.5;
+    const innerR = outerR * 0.45;
+    ctx.beginPath();
+    for (let i = 0; i < spikes * 2; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const angle = (i * Math.PI) / spikes - Math.PI / 2;
+      const px = Math.cos(angle) * r;
+      const py = Math.sin(angle) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = type.color;
+    ctx.fill();
+
+    // Inner highlight
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    for (let i = 0; i < spikes * 2; i++) {
+      const r = (i % 2 === 0 ? outerR : innerR) * 0.5;
+      const angle = (i * Math.PI) / spikes - Math.PI / 2;
+      ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+    }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+function drawHeart(cx, cy, size) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy + size * 0.3);
+  ctx.bezierCurveTo(cx, cy - size * 0.3, cx - size, cy - size * 0.3, cx - size, cy + size * 0.1);
+  ctx.bezierCurveTo(cx - size, cy + size * 0.6, cx, cy + size, cx, cy + size);
+  ctx.bezierCurveTo(cx, cy + size, cx + size, cy + size * 0.6, cx + size, cy + size * 0.1);
+  ctx.bezierCurveTo(cx + size, cy - size * 0.3, cx, cy - size * 0.3, cx, cy + size * 0.3);
+  ctx.closePath();
+}
+
+function drawMoon(cx, cy, size) {
+  ctx.beginPath();
+  ctx.arc(cx, cy, size, 0, Math.PI * 2);
+  ctx.closePath();
+  // cut out a circle to make crescent
+  ctx.moveTo(cx + size * 0.4 + size * 0.8, cy);
+  ctx.arc(cx + size * 0.4, cy, size * 0.8, 0, Math.PI * 2, true);
+}
+
+// ===== Particles =====
+function spawnCatchParticles(x, y, color) {
+  for (let i = 0; i < 12; i++) {
+    const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
+    const speed = 80 + Math.random() * 120;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: 1.5 + Math.random(),
+      size: 2 + Math.random() * 3,
+      color,
+    });
+  }
+}
+
+function updateParticles(dt) {
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vy += 60 * dt; // gentle gravity
+    p.life -= p.decay * dt;
+    if (p.life <= 0) particles.splice(i, 1);
+  }
+}
+
+function drawParticles() {
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.life * 0.8;
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+}
+
+// ===== Floating Score Text =====
+function showFloatScore(x, y, text, color) {
+  const el = document.createElement('div');
+  el.className = 'float-score';
+  el.textContent = text;
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  el.style.color = color;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+
+function showCatchFlash(x, y, color) {
+  const el = document.createElement('div');
+  el.className = 'catch-flash';
+  el.style.left = (x - 30) + 'px';
+  el.style.top = (y - 30) + 'px';
+  el.style.background = `radial-gradient(circle, ${color} 0%, transparent 70%)`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 500);
+}
+
+// ===== Petal Rain (for result screen) =====
+function spawnPetals(count = 30) {
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = '-20px';
+      p.style.animationDuration = (3 + Math.random() * 3) + 's';
+      p.style.animationDelay = Math.random() * 0.5 + 's';
+      p.style.opacity = 0.3 + Math.random() * 0.4;
+      const hue = Math.random() > 0.5 ? '#ffb7c5' : '#ffd475';
+      p.style.background = hue;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 6500);
+    }, i * 150);
+  }
+}
+
+// ===== Game Logic =====
+function startGame() {
+  document.getElementById('welcome-screen').style.display = 'none';
+  document.getElementById('game-container').style.display = 'block';
+  document.getElementById('result-screen').style.display = 'none';
+
+  score = 0;
+  combo = 0;
+  maxCombo = 0;
+  timeLeft = gameDuration;
+  stars = [];
+  particles = [];
+  gameRunning = true;
+  spawnTimer = 0;
+  catchCount = 0;
+  missCount = 0;
+
+  document.getElementById('score').textContent = '0';
+  document.getElementById('combo').textContent = '';
+  document.getElementById('time-left').textContent = gameDuration;
+  document.getElementById('timer-bar').style.width = '100%';
+
+  initBgStars();
+  lastTime = performance.now();
+
+  // Timer
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft -= 0.1;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      endGame();
+    }
+    document.getElementById('time-left').textContent = Math.ceil(timeLeft);
+    document.getElementById('timer-bar').style.width = (timeLeft / gameDuration * 100) + '%';
+  }, 100);
+
+  requestAnimationFrame(gameLoop);
+}
+
+function gameLoop(now) {
+  if (!gameRunning) return;
+
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Draw background
+  drawBgStars(now / 1000);
+
+  // Spawn stars
+  spawnTimer -= dt;
+  if (spawnTimer <= 0 && stars.length < config.maxStars) {
+    stars.push(createStar());
+    // Dynamic spawn rate - keeps screen populated
+    let rate = config.spawnRate;
+    if (stars.length < 3) rate = 0.3; // spawn faster if few stars
+    spawnTimer = rate + Math.random() * 0.3;
+  }
+
+  // Update stars
+  for (let i = stars.length - 1; i >= 0; i--) {
+    const s = stars[i];
+    s.y += s.speed * dt;
+    s.x += s.drift * dt;
+    s.rotation += s.rotSpeed * dt;
+    s.pulse += 3 * dt;
+
+    // Bounce off sides gently
+    if (s.x < s.size) { s.x = s.size; s.drift = Math.abs(s.drift); }
+    if (s.x > W - s.size) { s.x = W - s.size; s.drift = -Math.abs(s.drift); }
+
+    if (s.y > H + s.size) {
+      stars.splice(i, 1);
+      // Missed star - gentle penalty tracking (but no score loss!)
+      missCount++;
+      combo = 0;
+      document.getElementById('combo').textContent = '';
+      continue;
+    }
+
+    if (s.alive) {
+      drawStarShape(s.x, s.y, s.size, s.rotation, s.type, s.pulse);
+    }
+  }
+
+  // Update and draw particles
+  updateParticles(dt);
+  drawParticles();
+
+  requestAnimationFrame(gameLoop);
+}
+
+// ===== Input Handling =====
+function handleTap(clientX, clientY) {
+  if (!gameRunning) return;
+
+  let caught = false;
+
+  for (let i = stars.length - 1; i >= 0; i--) {
+    const s = stars[i];
+    if (!s.alive) continue;
+
+    const dx = clientX - s.x;
+    const dy = clientY - s.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    // Generous hitbox!
+    if (dist < s.size * 0.5 + config.hitboxBonus) {
+      s.alive = false;
+      stars.splice(i, 1);
+      caught = true;
+
+      // Scoring
+      combo++;
+      missCount = Math.max(0, missCount - 1); // catching resets rubber band
+      catchCount++;
+      if (combo > maxCombo) maxCombo = combo;
+
+      const comboMult = Math.min(combo, 5);
+      const points = s.type.points + (comboMult - 1) * 5;
+      score += points;
+
+      document.getElementById('score').textContent = score;
+
+      // Combo display
+      const comboEl = document.getElementById('combo');
+      if (combo >= 2) {
+        comboEl.textContent = `✧ ${combo}连摘 ✧`;
+        comboEl.classList.remove('active');
+        void comboEl.offsetWidth;
+        comboEl.classList.add('active');
+      }
+
+      // Visual feedback
+      showFloatScore(clientX, clientY - 20, `+${points}`, s.type.color);
+      showCatchFlash(clientX, clientY, s.type.color);
+      spawnCatchParticles(s.x, s.y, s.type.color);
+
+      // Bonus time for catching special stars (secret help!)
+      if (s.type.name === 'heart') timeLeft = Math.min(timeLeft + 1.5, gameDuration);
+      if (s.type.name === 'moon') timeLeft = Math.min(timeLeft + 2, gameDuration);
+
+      break; // one catch per tap
+    }
+  }
+}
+
+canvas.addEventListener('click', e => handleTap(e.clientX, e.clientY));
+canvas.addEventListener('touchstart', e => {
+  e.preventDefault();
+  for (const touch of e.changedTouches) {
+    handleTap(touch.clientX, touch.clientY);
+  }
+}, { passive: false });
+
+// ===== End Game =====
+function endGame() {
+  gameRunning = false;
+  clearInterval(timerInterval);
+
+  document.getElementById('game-container').style.display = 'none';
+  const resultScreen = document.getElementById('result-screen');
+  resultScreen.style.display = 'flex';
+
+  createWelcomeStars('result-stars-container');
+  spawnPetals(40);
+
+  // Always a winner! Different tiers of praise
+  let title, msg, rankText, rankClass;
+
+  if (score >= 300) {
+    title = '星河为你璀璨 ✨';
+    msg = '楠楠！你简直是天生的摘星人！\n整片星空都为你闪耀\n你就是最亮的那颗星 🌟';
+    rankText = '✦ 评级：SSS · 星辰之主 ✦';
+    rankClass = 'rank-sss';
+  } else if (score >= 200) {
+    title = '漫天星光属于你 🌙';
+    msg = '楠楠真厉害！\n星星们争着要被你摘走呢\n继续努力，星河可期 💫';
+    rankText = '✦ 评级：SS · 星空精灵 ✦';
+    rankClass = 'rank-ss';
+  } else if (score >= 100) {
+    title = '星光满怀 💫';
+    msg = '很棒呢楠楠！\n你收集了好多星星\n每一颗都在为你发光 ✨';
+    rankText = '✦ 评级：S · 星辰收藏家 ✦';
+    rankClass = 'rank-ss';
+  } else {
+    // Even low scores get encouragement
+    title = '初见星辰 🌸';
+    msg = '楠楠已经开始摘星之旅啦\n每一颗星星都记住了你的名字\n再试一次，星空等着你 💖';
+    rankText = '✦ 评级：S · 星空新秀 ✦';
+    rankClass = 'rank-ss';
+  }
+
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-score').textContent =
+    `收集了 ${score} 颗星辰 · 最高 ${maxCombo} 连摘`;
+  document.getElementById('result-msg').textContent = msg;
+
+  const rankEl = document.getElementById('result-rank');
+  rankEl.textContent = rankText;
+  rankEl.className = 'result-rank ' + rankClass;
+}
+
+function restartGame() {
+  // Clean up petals
+  document.querySelectorAll('.petal').forEach(p => p.remove());
+  startGame();
+}
+</script>
+</body>
+</html>
