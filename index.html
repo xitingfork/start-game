@@ -7,468 +7,297 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@300;500;700&family=Liu+Jian+Mao+Cao&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#0a0a14;--gold:#e8c36a;--goldL:#f5dfa0;--goldG:rgba(232,195,106,.4);--petal:#d4727e;--petalL:#f0a0aa;--jade:#6abfaa;--moon:#e8e0d0;--blue:#5b8bd4;--red:#d46b6b}
-body{font-family:'Noto Serif SC',serif;background:var(--ink);overflow:hidden;height:100vh;width:100vw;-webkit-user-select:none;user-select:none}
+body{font-family:'Noto Serif SC',serif;background:#0a0a14;overflow:hidden;height:100vh;width:100vw;-webkit-user-select:none;user-select:none}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 .scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center}.scr.on{display:flex}
-
-/* Welcome */
 .wc{position:relative;z-index:2;text-align:center;padding:0 30px}
-.gt{font-family:'Liu Jian Mao Cao',cursive;font-size:clamp(3.5rem,12vw,7rem);color:var(--gold);text-shadow:0 0 40px var(--goldG),0 0 80px rgba(232,195,106,.15);letter-spacing:12px;animation:br 4s ease-in-out infinite}
-@keyframes br{0%,100%{text-shadow:0 0 40px var(--goldG),0 0 80px rgba(232,195,106,.15)}50%{text-shadow:0 0 60px var(--goldG),0 0 120px rgba(232,195,106,.25),0 0 4px var(--gold)}}
-.wv{font-family:'ZCOOL XiaoWei',serif;color:var(--moon);opacity:.7;font-size:clamp(.85rem,2.5vw,1.1rem);line-height:2.2;margin-top:24px;animation:fi 2s ease .6s both}
-.wd{font-family:'ZCOOL XiaoWei',serif;color:var(--petal);font-size:clamp(.8rem,2.2vw,1rem);margin-top:30px;opacity:0;animation:fi 2s ease 1.4s both}
+.gt{font-family:'Liu Jian Mao Cao',cursive;font-size:clamp(3.5rem,12vw,7rem);color:#e8c36a;text-shadow:0 0 40px rgba(232,195,106,.4),0 0 80px rgba(232,195,106,.15);letter-spacing:12px;animation:br 4s ease-in-out infinite}
+@keyframes br{0%,100%{text-shadow:0 0 40px rgba(232,195,106,.4),0 0 80px rgba(232,195,106,.15)}50%{text-shadow:0 0 60px rgba(232,195,106,.4),0 0 120px rgba(232,195,106,.25),0 0 4px #e8c36a}}
+.wv{font-family:'ZCOOL XiaoWei',serif;color:#e8e0d0;opacity:.7;font-size:clamp(.85rem,2.5vw,1.1rem);line-height:2.2;margin-top:24px;animation:fi 2s ease .6s both}
+.wd{font-family:'ZCOOL XiaoWei',serif;color:#d4727e;font-size:clamp(.8rem,2.2vw,1rem);margin-top:30px;opacity:0;animation:fi 2s ease 1.4s both}
 @keyframes fi{from{opacity:0;transform:translateY(15px)}to{opacity:.8;transform:translateY(0)}}
-.sb{margin-top:45px;padding:14px 52px;font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.3rem,4vw,1.7rem);color:var(--ink);background:linear-gradient(135deg,var(--gold),var(--goldL));border:none;border-radius:50px;cursor:pointer;opacity:0;animation:fi 1.5s ease 2s both;transition:all .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 30px var(--goldG);letter-spacing:6px}.sb:hover{transform:scale(1.06)}.sb:active{transform:scale(.97)}
-
-/* HUD */
+.sb{margin-top:45px;padding:14px 52px;font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.3rem,4vw,1.7rem);color:#0a0a14;background:linear-gradient(135deg,#e8c36a,#f5dfa0);border:none;border-radius:50px;cursor:pointer;opacity:0;animation:fi 1.5s ease 2s both;transition:.4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 30px rgba(232,195,106,.4);letter-spacing:6px}.sb:hover{transform:scale(1.06)}.sb:active{transform:scale(.97)}
 .hud{position:fixed;top:0;left:0;right:0;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;z-index:10;background:linear-gradient(to bottom,rgba(10,10,20,.85),transparent);pointer-events:none}
 .hl,.hr{display:flex;align-items:center;gap:6px}
 .hlab{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.65rem,1.8vw,.8rem);color:rgba(232,224,208,.5)}
-.hval{font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.1rem,3.5vw,1.5rem);color:var(--gold);text-shadow:0 0 8px var(--goldG)}
+.hval{font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.1rem,3.5vw,1.5rem);color:#e8c36a;text-shadow:0 0 8px rgba(232,195,106,.4)}
 .hcen{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
-.ctxt{font-family:'Ma Shan Zheng',cursive;font-size:clamp(.85rem,2.5vw,1.1rem);color:var(--petalL);text-shadow:0 0 10px rgba(212,114,126,.4);opacity:0;transition:.3s}.ctxt.show{opacity:1}
+.ctxt{font-family:'Ma Shan Zheng',cursive;font-size:clamp(.85rem,2.5vw,1.1rem);color:#f0a0aa;text-shadow:0 0 10px rgba(212,114,126,.4);opacity:0;transition:.3s}.ctxt.show{opacity:1}
 .ptxt{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.5rem,1.4vw,.65rem);color:rgba(232,224,208,.3);margin-top:2px}
 .tbc{position:fixed;bottom:0;left:0;right:0;height:4px;background:rgba(255,255,255,.05);z-index:10}
-.tb{height:100%;background:linear-gradient(90deg,var(--petal),var(--gold),var(--jade));border-radius:0 2px 2px 0;transition:width .1s linear;box-shadow:0 0 10px var(--goldG)}
-
-/* Pause button */
-.pbtn{position:fixed;top:10px;right:60px;z-index:12;pointer-events:auto;cursor:pointer;background:rgba(232,195,106,.08);border:1px solid rgba(232,195,106,.15);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transition:.3s;font-size:14px;color:var(--gold)}.pbtn:hover{background:rgba(232,195,106,.2);transform:scale(1.1)}
-.pause-overlay{position:fixed;inset:0;z-index:11;display:none;align-items:center;justify-content:center;background:rgba(10,10,20,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.pause-overlay.on{display:flex}
-.pause-text{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(1rem,3vw,1.3rem);color:var(--moon);opacity:.6;pointer-events:none}
-.pause-hint{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.6rem,1.6vw,.75rem);color:rgba(232,224,208,.3);margin-top:12px;pointer-events:none}
-
-/* Phase announce */
+.tb{height:100%;background:linear-gradient(90deg,#d4727e,#e8c36a,#6abfaa);border-radius:0 2px 2px 0;transition:width .1s linear}
+.pbtn{position:fixed;top:10px;right:16px;z-index:12;pointer-events:auto;cursor:pointer;background:rgba(232,195,106,.1);border:1px solid rgba(232,195,106,.2);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transition:.3s;font-size:14px;color:#e8c36a}.pbtn:hover{background:rgba(232,195,106,.25)}
 .pa{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;text-align:center;pointer-events:none;opacity:0}.pa.show{animation:pin 2.8s ease both}
 @keyframes pin{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.08)}}
-.pat{font-family:'Liu Jian Mao Cao',cursive;font-size:clamp(2.5rem,10vw,5rem);color:var(--gold);text-shadow:0 0 40px var(--goldG)}
-.pas{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.75rem,2vw,.95rem);color:var(--moon);opacity:.6;margin-top:8px}
-
-/* Constellation name label in game */
-.cbg-label{position:fixed;pointer-events:none;z-index:3;text-align:center;transition:opacity 1.5s}
-.cbg-label-n{font-family:'Ma Shan Zheng',cursive;font-size:clamp(.9rem,2.8vw,1.15rem);color:var(--gold);text-shadow:0 0 10px var(--goldG);opacity:.5}
-.cbg-label-s{font-family:'Noto Serif SC',serif;font-size:clamp(.5rem,1.3vw,.6rem);color:rgba(232,224,208,.3);margin-top:2px}
-
-/* Float text */
+.pat{font-family:'Liu Jian Mao Cao',cursive;font-size:clamp(2.5rem,10vw,5rem);color:#e8c36a;text-shadow:0 0 40px rgba(232,195,106,.4)}
+.pas{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.75rem,2vw,.95rem);color:#e8e0d0;opacity:.6;margin-top:8px}
 .ft{position:fixed;pointer-events:none;z-index:50;font-family:'Ma Shan Zheng',cursive;animation:fta 1.2s ease forwards}
 @keyframes fta{0%{opacity:1;transform:translateY(0) scale(.8)}30%{transform:translateY(-20px) scale(1.1)}100%{opacity:0;transform:translateY(-80px) scale(.9)}}
 .shake{animation:sk .3s ease}
 @keyframes sk{0%,100%{transform:translate(0)}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,3px)}}
-
-/* Clickable star-seat labels when paused */
-.clk-label{position:fixed;pointer-events:auto;z-index:14;cursor:pointer;padding:4px 10px;border-radius:14px;background:rgba(232,195,106,.06);border:1px solid rgba(232,195,106,.12);transition:.3s;display:none}
-.clk-label.vis{display:block;animation:fi .5s ease both}
-.clk-label:hover{background:rgba(232,195,106,.18);border-color:rgba(232,195,106,.35);transform:scale(1.06)}
-.clk-label span{font-family:'Ma Shan Zheng',cursive;font-size:clamp(.7rem,2vw,.85rem);color:var(--gold)}
-
-/* Card overlay */
-.cov{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(10,10,20,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.cov.open{display:flex;animation:covf .35s ease}
+.pov{position:fixed;inset:0;z-index:11;display:none;background:rgba(10,10,20,.35)}.pov.on{display:block}
+.pov-c{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.pov-t{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.9rem,2.5vw,1.1rem);color:#e8e0d0;opacity:.6}
+.pov-s{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.55rem,1.4vw,.65rem);color:rgba(232,224,208,.25);margin-top:8px}
+.clab{position:fixed;pointer-events:auto;z-index:15;cursor:pointer;padding:4px 10px;border-radius:14px;background:rgba(232,195,106,.08);border:1px solid rgba(232,195,106,.15);transition:.3s;white-space:nowrap}
+.clab:hover{background:rgba(232,195,106,.2);border-color:rgba(232,195,106,.4);transform:scale(1.08)}
+.clab span{font-family:'Ma Shan Zheng',cursive;font-size:clamp(.62rem,1.8vw,.78rem);color:#e8c36a;text-shadow:0 0 6px rgba(232,195,106,.3)}
+.cov{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(10,10,20,.9);backdrop-filter:blur(12px)}.cov.open{display:flex;animation:covf .3s ease}
 @keyframes covf{from{opacity:0}to{opacity:1}}
-.crd{background:linear-gradient(145deg,rgba(21,26,58,.96),rgba(13,16,37,.98));border:1px solid rgba(232,195,106,.18);border-radius:20px;padding:24px 22px;max-width:400px;width:92%;max-height:88vh;overflow-y:auto;position:relative;animation:ci .5s cubic-bezier(.34,1.56,.64,1) both}
+.crd{background:linear-gradient(145deg,rgba(21,26,58,.96),rgba(13,16,37,.98));border:1px solid rgba(232,195,106,.18);border-radius:20px;padding:0;max-width:400px;width:92%;max-height:88vh;overflow-y:auto;position:relative;animation:ci .45s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes ci{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
-.crd-x{position:absolute;top:10px;right:14px;font-size:1.4rem;color:rgba(232,224,208,.4);cursor:pointer;background:none;border:none;transition:.3s;padding:4px 8px}.crd-x:hover{color:var(--gold)}
-.crd-cv{width:100%;height:180px;margin-bottom:14px;border-radius:12px;background:rgba(0,0,0,.4);overflow:hidden;position:relative}
-.crd-cv canvas{width:100%;height:100%}
-.crd-t{font-family:'Liu Jian Mao Cao',cursive;font-size:clamp(1.5rem,5vw,2rem);color:var(--gold);text-shadow:0 0 12px var(--goldG)}
+.crd-x{position:absolute;top:10px;right:14px;font-size:1.4rem;color:rgba(232,224,208,.4);cursor:pointer;background:none;border:none;transition:.3s;padding:4px 8px;z-index:5}.crd-x:hover{color:#e8c36a}
+.crd-top{width:100%;height:180px;border-radius:20px 20px 0 0;background:#080810;overflow:hidden;position:relative}
+.crd-top canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.crd-body{padding:20px 22px 22px}
+.crd-t{font-family:'Liu Jian Mao Cao',cursive;font-size:clamp(1.5rem,5vw,2rem);color:#e8c36a;text-shadow:0 0 12px rgba(232,195,106,.3)}
 .crd-l{font-family:'Noto Serif SC',serif;font-size:clamp(.65rem,1.6vw,.78rem);color:rgba(232,224,208,.4);margin-top:2px;font-style:italic}
-.crd-dv{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:12px 0}
-.crd-p{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.74rem,1.9vw,.88rem);color:var(--petalL);line-height:2;margin-bottom:10px;white-space:pre-line}
-.crd-d{font-family:'Noto Serif SC',serif;font-size:clamp(.68rem,1.7vw,.8rem);color:var(--moon);opacity:.7;line-height:1.9}
+.crd-dv{width:50px;height:1px;background:linear-gradient(90deg,transparent,#e8c36a,transparent);margin:12px 0}
+.crd-p{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.74rem,1.9vw,.88rem);color:#f0a0aa;line-height:2;margin-bottom:10px;white-space:pre-line}
+.crd-d{font-family:'Noto Serif SC',serif;font-size:clamp(.68rem,1.7vw,.8rem);color:#e8e0d0;opacity:.7;line-height:1.9}
 .crd-da{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.crd-di{background:rgba(232,195,106,.05);border:1px solid rgba(232,195,106,.1);border-radius:10px;padding:6px 10px;text-align:center;flex:1;min-width:60px}
-.crd-v{font-family:'Ma Shan Zheng',cursive;font-size:.85rem;color:var(--gold)}
+.crd-di{background:rgba(232,195,106,.06);border:1px solid rgba(232,195,106,.1);border-radius:10px;padding:6px 10px;text-align:center;flex:1;min-width:60px}
+.crd-v{font-family:'Ma Shan Zheng',cursive;font-size:.85rem;color:#e8c36a}
 .crd-lb{font-size:.55rem;color:rgba(232,224,208,.4);margin-top:2px}
-
-/* Result */
 .rc{position:relative;z-index:2;text-align:center;padding:0 30px;max-width:520px}
-.rt{font-family:'Liu Jian Mao Cao',cursive;font-size:clamp(2.8rem,10vw,5rem);color:var(--gold);text-shadow:0 0 40px var(--goldG);animation:br 4s ease-in-out infinite}
-.rstat{font-family:'Ma Shan Zheng',cursive;font-size:clamp(.9rem,2.6vw,1.15rem);color:var(--goldL);margin-top:12px;opacity:0;animation:fi 1s ease .3s both}
+.rt{font-family:'Liu Jian Mao Cao',cursive;font-size:clamp(2.8rem,10vw,5rem);color:#e8c36a;text-shadow:0 0 40px rgba(232,195,106,.4);animation:br 4s ease-in-out infinite}
+.rstat{font-family:'Ma Shan Zheng',cursive;font-size:clamp(.9rem,2.6vw,1.15rem);color:#f5dfa0;margin-top:12px;opacity:0;animation:fi 1s ease .3s both}
 .rr{font-family:'Liu Jian Mao Cao',cursive;font-size:clamp(1rem,3vw,1.3rem);margin-top:14px;padding:7px 24px;border-radius:30px;opacity:0;animation:fi 1s ease .6s both;display:inline-block}
-.rp{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.78rem,2.1vw,.92rem);color:var(--moon);opacity:0;animation:fi 1.5s ease 1s both;line-height:2.4;margin-top:18px;white-space:pre-line}
-.rx{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.68rem,1.6vw,.8rem);color:var(--petal);opacity:0;animation:fi 1.5s ease 1.8s both;margin-top:14px}
-.rb{margin-top:24px;padding:12px 42px;font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.1rem,3.2vw,1.3rem);color:var(--ink);background:linear-gradient(135deg,var(--gold),var(--goldL));border:none;border-radius:50px;cursor:pointer;opacity:0;animation:fi 1s ease 2.2s both;transition:.4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 30px var(--goldG);letter-spacing:4px}.rb:hover{transform:scale(1.06)}.rb:active{transform:scale(.97)}
-.rsss{color:var(--gold);background:rgba(232,195,106,.1);border:1px solid rgba(232,195,106,.25)}
-.rss{color:var(--petalL);background:rgba(212,114,126,.1);border:1px solid rgba(212,114,126,.25)}
-.rs2{color:var(--jade);background:rgba(106,191,170,.1);border:1px solid rgba(106,191,170,.25)}
-.gh{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.65rem,1.5vw,.75rem);color:rgba(232,224,208,.3);margin-top:12px;opacity:0;animation:fi 1s ease 2.6s both;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.gh:hover{color:var(--gold)}
+.rp{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.78rem,2.1vw,.92rem);color:#e8e0d0;opacity:0;animation:fi 1.5s ease 1s both;line-height:2.4;margin-top:18px;white-space:pre-line}
+.rx{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.68rem,1.6vw,.8rem);color:#d4727e;opacity:0;animation:fi 1.5s ease 1.8s both;margin-top:14px}
+.rb{margin-top:24px;padding:12px 42px;font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.1rem,3.2vw,1.3rem);color:#0a0a14;background:linear-gradient(135deg,#e8c36a,#f5dfa0);border:none;border-radius:50px;cursor:pointer;opacity:0;animation:fi 1s ease 2.2s both;transition:.4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 30px rgba(232,195,106,.4);letter-spacing:4px}.rb:hover{transform:scale(1.06)}.rb:active{transform:scale(.97)}
+.rsss{color:#e8c36a;background:rgba(232,195,106,.1);border:1px solid rgba(232,195,106,.25)}
+.rss{color:#f0a0aa;background:rgba(212,114,126,.1);border:1px solid rgba(212,114,126,.25)}
+.rs2{color:#6abfaa;background:rgba(106,191,170,.1);border:1px solid rgba(106,191,170,.25)}
+.gh{font-family:'ZCOOL XiaoWei',serif;font-size:clamp(.65rem,1.5vw,.75rem);color:rgba(232,224,208,.3);margin-top:12px;opacity:0;animation:fi 1s ease 2.6s both;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.gh:hover{color:#e8c36a}
 </style>
 </head>
 <body>
-<div id="welcome" class="scr on"><canvas id="wc"></canvas>
-<div class="wc"><div class="gt">摘星予你</div>
-<div class="wv">危楼高百尺，手可摘星辰<br>今夜星河入梦来，愿为君摘满天光</div>
-<div class="wd">楠楠，这片星空只为你而亮</div>
-<button class="sb" onclick="beginGame()">执 灯 摘 星</button></div></div>
-
-<div id="game" class="scr"><canvas id="gc"></canvas>
-<div class="hud"><div class="hl"><span class="hlab">星辰</span><span class="hval" id="hs">0</span></div>
-<div class="hcen"><div class="ctxt" id="hco"></div><div class="ptxt" id="hp"></div></div>
-<div class="hr"><span class="hval" id="ht">52</span><span class="hlab">息</span></div></div>
-<button class="pbtn" id="pbtn" onclick="togglePause()">❚❚</button>
-<div class="pause-overlay" id="pov"><div style="text-align:center"><div class="pause-text">凝望星空中…</div><div class="pause-hint">点击已点亮的星座名查看详情 · 再次点击暂停键继续</div></div></div>
-<div class="tbc"><div class="tb" id="tb" style="width:100%"></div></div>
-<div class="pa" id="pa"><div class="pat" id="pat"></div><div class="pas" id="pas"></div></div>
-<div id="cls"></div></div>
-
-<div id="result" class="scr"><canvas id="rv"></canvas>
-<div class="rc"><div class="rt" id="rtt"></div><div class="rstat" id="rts"></div>
-<div class="rr" id="rtr"></div><div class="rp" id="rtp"></div><div class="rx" id="rtx"></div>
-<div class="gh" onclick="openGallery()">✦ 星空图鉴 · 查看你点亮的星座 ✦</div>
-<button class="rb" onclick="beginGame()">再入星河</button></div></div>
-
-<div class="cov" id="cov" onclick="if(event.target===this)closeC()">
-<div class="crd"><button class="crd-x" onclick="closeC()">✕</button>
-<div class="crd-cv"><canvas id="ccv"></canvas></div>
-<div class="crd-t" id="ct"></div><div class="crd-l" id="cl2"></div>
-<div class="crd-dv"></div><div class="crd-p" id="cp"></div>
-<div class="crd-d" id="cd"></div><div class="crd-da" id="cda"></div></div></div>
-
+<div id="welcome" class="scr on"><canvas id="wc"></canvas><div class="wc"><div class="gt">摘星予你</div><div class="wv">危楼高百尺，手可摘星辰<br>今夜星河入梦来，愿为君摘满天光</div><div class="wd">楠楠，这片星空只为你而亮</div><button class="sb" onclick="beginGame()">执 灯 摘 星</button></div></div>
+<div id="game" class="scr"><canvas id="gc"></canvas><div class="hud"><div class="hl"><span class="hlab">星辰</span><span class="hval" id="hs">0</span></div><div class="hcen"><div class="ctxt" id="hco"></div><div class="ptxt" id="hp"></div></div><div class="hr"><span class="hval" id="ht">52</span><span class="hlab">息</span></div></div><button class="pbtn" id="pbtn" onclick="togglePause()">❚❚</button><div class="pov" id="pov"><div class="pov-c"><div class="pov-t">凝望星空中…</div><div class="pov-s">点击星座名称查看详情 · 再点暂停键继续</div></div></div><div class="tbc"><div class="tb" id="tb" style="width:100%"></div></div><div class="pa" id="pa"><div class="pat" id="pat"></div><div class="pas" id="pas"></div></div><div id="cls"></div></div>
+<div id="result" class="scr"><canvas id="rv"></canvas><div class="rc"><div class="rt" id="rtt"></div><div class="rstat" id="rts"></div><div class="rr" id="rtr"></div><div class="rp" id="rtp"></div><div class="rx" id="rtx"></div><div class="gh" onclick="openGallery()">✦ 星空图鉴 ✦</div><button class="rb" onclick="beginGame()">再入星河</button></div></div>
+<div class="cov" id="cov" onclick="if(event.target===this)closeC()"><div class="crd"><button class="crd-x" onclick="closeC()">✕</button><div class="crd-top"><canvas id="ccv"></canvas></div><div class="crd-body"><div class="crd-t" id="ct"></div><div class="crd-l" id="cl2"></div><div class="crd-dv"></div><div class="crd-p" id="cp"></div><div class="crd-d" id="cd"></div><div class="crd-da" id="cda"></div></div></div></div>
 <script>
 const $=id=>document.getElementById(id),W=()=>innerWidth,H=()=>innerHeight,dpr=Math.min(devicePixelRatio||1,2);
 const rn=(a,b)=>a+Math.random()*(b-a),pk=a=>a[~~(Math.random()*a.length)];
 function sC(c){c.width=W()*dpr;c.height=H()*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return x}
 function sw(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on')}
 
-// ===== CONSTELLATION DATA =====
-// Stars: [x,y,size,name] normalized 0-1. Lines: [i,j] pairs
-const CON={
-bigdipper:{id:'bigdipper',ph:0,nm:'北斗七星',wn:'大熊座 Ursa Major',lt:'Ursa Major',
-pm:'"北斗七星高，哥舒夜带刀"\n— 西鄙人《哥舒歌》',
-ds:'北斗由天枢、天璇、天玑、天权、玉衡、开阳、摇光七星组成。天枢与天璇连线延长五倍即指向北极星。开阳旁伴星"辅"，古人以此测视力。',
-da:[{v:'77光年',l:'平均距离'},{v:'2等',l:'平均亮度'},{v:'七星',l:'主星数'}],
-co:'#7ec8e3',
-st:[[.08,.35,5,'天枢'],[.2,.15,5,'天璇'],[.35,.2,4.5,'天玑'],[.45,.4,4.5,'天权'],[.6,.5,5,'玉衡'],[.76,.4,4.5,'开阳'],[.92,.5,4,'摇光']],
-ln:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]},
+// st:[x,y,sz,name] ln:[[a,b]] ps:{x,y,w,h} screen region (0-1 fractions)
+function C(id,ph,nm,wn,lt,pm,ds,da,co,st,ln,ps,nb){return{id,ph,nm,wn,lt,pm,ds,da,co,st,ln,ps,nb:nb||0}}
+const CON={};
+function A(c){CON[c.id]=c}
+// ===== PHASE 0: 序章·北极指路 (5) =====
+A(C('bigdipper',0,'北斗七星','大熊座 Ursa Major','Ursa Major','"北斗七星高，哥舒夜带刀"\n— 西鄙人《哥舒歌》','北斗由天枢、天璇、天玑、天权、玉衡、开阳、摇光七星组成。天枢与天璇连线延长五倍即指向北极星。',[{v:'77光年',l:'平均距离'},{v:'2等',l:'亮度'},{v:'七星',l:'主星'}],'#8dd3f0',
+[[.08,.38,4,'天枢'],[.2,.18,4,'天璇'],[.35,.22,3.5,'天玑'],[.45,.42,3.5,'天权'],[.6,.52,4,'玉衡'],[.76,.42,3.5,'开阳'],[.92,.52,3,'摇光']],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],{x:.05,y:.04,w:.4,h:.22}));
+A(C('polaris',0,'北极星','小熊座α','α Ursae Minoris','"千年不移，万古指北"','距433光年，北天极方向标。三合星系统，主星为造父变星。',[{v:'433光年',l:'距离'},{v:'1.98等',l:'亮度'}],'#f0e6ff',
+[[.5,.5,7,'北极星']],[],{x:.48,y:.01,w:.08,h:.08}));
+A(C('ursa_minor',0,'小熊座','小熊座 Ursa Minor','Ursa Minor','"勺口朝北，指引归途"','北极星所在星座，形如小北斗。古代航海者的关键星座，整个星座绕北极星缓慢旋转。',[{v:'北极星',l:'主星'},{v:'勺形',l:'形状'}],'#a0c0e0',
+[[.15,.8,3,''],[.25,.6,2.5,''],[.4,.55,2.5,''],[.5,.4,3,''],[.65,.45,2.5,''],[.75,.35,2.5,''],[.8,.2,6,'北极星']],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],{x:.42,y:.02,w:.22,h:.18}));
+A(C('draco',0,'天龙座','天龙座 Draco','Draco','"天龙蜿蜒，盘绕北极\n万年前曾指引方向"','天龙座蜿蜒于大小熊座之间。4000年前右枢（天龙α）曾是北极星。蛇形连线是北天最长的星座之一。',[{v:'蛇形',l:'形状'},{v:'右枢',l:'曾经的北极星'}],'#78a8c8',
+[[.1,.2,3,'右枢'],[.25,.3,2.5,''],[.35,.15,2.5,''],[.55,.25,2.5,''],[.7,.15,2.5,''],[.8,.3,2.5,''],[.7,.45,2.5,''],[.55,.5,3,'天棓四']],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]],{x:.06,y:.25,w:.42,h:.2}));
+A(C('bootes',0,'牧夫座','牧夫座 Boötes','Boötes','"大角橙光照春夜\n牧夫持杖守苍穹"','大角星（牧夫α）是北天最亮恒星，橙色巨星，距37光年。牧夫座形如风筝，春夜显著。',[{v:'37光年',l:'大角星距离'},{v:'-0.04等',l:'亮度'},{v:'橙巨星',l:'类型'}],'#e8b860',
+[[.5,.05,5.5,'大角星'],[.3,.3,3,''],[.7,.3,3,''],[.2,.55,2.5,''],[.5,.55,3,''],[.8,.55,2.5,''],[.5,.85,2.5,'']],[[0,1],[0,2],[1,3],[1,4],[2,4],[2,5],[4,6]],{x:.55,y:.15,w:.38,h:.28}));
 
-polaris:{id:'polaris',ph:0,nm:'北极星',wn:'小熊座α Polaris',lt:'α Ursae Minoris',
-pm:'"千年不移，万古指北\n夜空中最忠诚的守望"',
-ds:'距地球433光年，几乎正对北天极。千年来航海与夜行的方向标。三合星系统，主星是经典造父变星。',
-da:[{v:'433光年',l:'距离'},{v:'1.98等',l:'视星等'},{v:'三合星',l:'系统'}],
-co:'#f0e6ff',st:[[.5,.4,8,'北极星']],ln:[]},
+// ===== PHASE 1: 第二章·参商之夜 (8) =====
+A(C('orion',1,'参宿','猎户座 Orion','Orion','"人生不相见，动如参与商"\n— 杜甫《赠卫八处士》','冬夜最壮观的星座。参宿四（红超巨星764倍太阳）与参宿七（蓝超巨星）红蓝对比。腰带三星下方悬挂M42。',[{v:'764×☉',l:'参宿四'},{v:'0.12等',l:'参宿七'},{v:'腰带三星',l:'标志'}],'#a0c8f0',
+[[.3,.05,5,'参宿四'],[.72,.08,3.5,''],[.25,.3,3,''],[.75,.28,3,''],[.42,.48,3.5,''],[.52,.48,3.5,'参宿三'],[.64,.48,3.5,''],[.18,.9,5,'参宿七'],[.82,.85,3,'']],[[0,2],[1,3],[2,4],[3,6],[4,5],[5,6],[2,7],[3,8]],{x:.0,y:.05,w:.38,h:.55}));
+A(C('scorpius',1,'心宿','天蝎座 Scorpius','Scorpius','"七月流火，九月授衣"\n— 《诗经·豳风》','心宿二"大火"，红超巨星680倍太阳。参商永不同现，故喻永别。',[{v:'680×☉',l:'心宿二'},{v:'550光年',l:'距离'}],'#f0a0a0',
+[[.1,.1,3,''],[.25,.2,3,''],[.42,.26,5,'心宿二'],[.58,.34,3,''],[.68,.48,2.5,''],[.75,.62,2.5,''],[.82,.76,3,''],[.72,.86,2.5,'']],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]],{x:.55,y:.42,w:.4,h:.45}));
+A(C('m42',1,'猎户座大星云','M42 Orion Nebula','Messier 42','"星云深处孕新生\n万古长夜藏光明"','距1344光年恒星诞生区，跨度24光年。肉眼可见。',[{v:'1344光年',l:'距离'},{v:'24光年',l:'跨度'}],'#d0a0e0',[[.5,.5,3,'']],[],{x:.1,y:.52,w:.14,h:.1},1));
+A(C('crab',1,'天关客星','蟹状星云 M1','Messier 1','"至和元年五月，客星出天关"\n— 《宋史·天文志》','1054年宋代记录的超新星遗迹。中心脉冲星每秒旋转30次。',[{v:'6523光年',l:'距离'},{v:'1054年',l:'宋代记录'}],'#f0c878',[[.5,.5,3,'']],[],{x:.42,y:.03,w:.12,h:.08},1));
+A(C('taurus',1,'毕宿','金牛座 Taurus','Taurus','"月离于毕，俾滂沱矣"\n— 《诗经·小雅》','毕宿五（金牛α）是橙巨星，距65光年。V字形毕星团是最近的星团之一，金牛座也包含著名的昴星团。',[{v:'65光年',l:'毕宿五'},{v:'V字形',l:'毕星团'}],'#e8a050',
+[[.3,.3,4.5,'毕宿五'],[.15,.15,2.5,''],[.45,.15,2.5,''],[.5,.35,2.5,''],[.2,.45,2.5,''],[.65,.2,2,''],[.75,.1,2,'']],[[1,0],[0,2],[0,3],[0,4],[2,5],[5,6]],{x:.35,y:.08,w:.28,h:.25}));
+A(C('gemini',1,'井宿','双子座 Gemini','Gemini','"双星并耀，兄弟同辉"','北河二（双子α）与北河三（双子β）并排闪耀。双子座流星雨是年度三大流星雨之一。',[{v:'34光年',l:'北河二距离'},{v:'1.14等',l:'北河三'}],'#90d8a0',
+[[.3,.08,4.5,'北河二'],[.6,.08,4.5,'北河三'],[.25,.3,2.5,''],[.55,.3,2.5,''],[.2,.5,2.5,''],[.5,.5,2.5,''],[.15,.7,2,''],[.45,.7,2,'']],[[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7]],{x:.6,y:.1,w:.35,h:.32}));
+A(C('canis_major',1,'天狼','大犬座 Canis Major','Canis Major','"天狼星明如秋水\n全天最亮，无出其右"','天狼星视星等-1.46，全天最亮恒星，距仅8.6光年。古埃及以其升起预报尼罗河泛滥。',[{v:'-1.46等',l:'全天最亮'},{v:'8.6光年',l:'距离'}],'#b0d8f8',
+[[.5,.1,7,'天狼星'],[.3,.35,3,''],[.7,.35,3,''],[.2,.55,2.5,''],[.6,.6,2.5,''],[.4,.8,2.5,''],[.65,.85,2.5,'']],[[0,1],[0,2],[1,3],[2,4],[3,5],[4,6]],{x:.0,y:.58,w:.32,h:.35}));
+A(C('monoceros',1,'麒麟座','麒麟座 Monoceros','Monoceros','"银河之畔，独角兽隐于星光"','麒麟座位于猎户与大犬之间的银河区域，虽无亮星但包含多个壮丽星云。是冬季银河中的隐秘宝藏。',[{v:'银河中',l:'位置'},{v:'多星云',l:'特色'}],'#88a8c8',
+[[.3,.2,2.5,''],[.5,.3,2.5,''],[.7,.2,2.5,''],[.4,.5,2.5,''],[.6,.6,2.5,''],[.5,.8,2.5,'']],[[0,1],[1,2],[1,3],[3,4],[4,5]],{x:.32,y:.45,w:.22,h:.2}));
+// ===== PHASE 2: 第三章·银河横渡 (10) =====
+A(C('summer_tri',2,'夏季大三角','Summer Triangle','Asterismus','"迢迢牵牛星，皎皎河汉女\n盈盈一水间，脉脉不得语"\n— 《古诗十九首》','织女星（25光年）、河鼓二/牛郎（16.7光年）、天津四（2600光年）。牛郎织女隔银河相望。',[{v:'25光年',l:'织女星'},{v:'16.7光年',l:'牛郎星'}],'#d8d0ff',
+[[.5,.05,6,'织女星'],[.15,.88,5.5,'牛郎'],[.88,.58,5,'天津四']],[[0,1],[1,2],[2,0]],{x:.0,y:.02,w:.48,h:.5}));
+A(C('winter_tri',2,'冬季大三角','Winter Triangle','Asterismus','"天狼一照雪生光\n参横斗转夜未央"','参宿四（红超巨星）、天狼星（全天最亮-1.46等）、南河三。三色鼎立。',[{v:'-1.46等',l:'天狼星'},{v:'8.6光年',l:'天狼距离'}],'#a8d8f0',
+[[.5,.08,5,'参宿四'],[.2,.88,6,'天狼星'],[.82,.52,4.5,'南河三']],[[0,1],[1,2],[2,0]],{x:.35,y:.3,w:.5,h:.52}));
+A(C('pleiades',2,'昴宿','七姐妹星团 M45','Messier 45','"维天有汉，监亦有光"\n— 《诗经·小雅》','最著名疏散星团，距444光年。被蓝色反射星云包裹。',[{v:'444光年',l:'距离'},{v:'~1000颗',l:'成员'}],'#90b8e8',
+[[.35,.25,4,''],[.55,.18,3.5,''],[.48,.42,4.5,''],[.63,.48,3,''],[.32,.55,3,''],[.46,.62,2.5,''],[.62,.66,2.5,'']],[[0,2],[1,2],[2,3],[2,4],[4,5],[3,6]],{x:.0,y:.52,w:.22,h:.22},1));
+A(C('rosette',2,'玫瑰星云','Rosette Nebula','NGC 2237','"五千光年外\n一朵玫瑰为星空绽放"','距5200光年，直径130光年。因形似玫瑰得名。',[{v:'5200光年',l:'距离'},{v:'130光年',l:'直径'}],'#e090a0',[[.5,.5,3,'']],[],{x:.24,y:.72,w:.16,h:.12},1));
+A(C('lyra',2,'天琴座','天琴座 Lyra','Lyra','"织女三星绕指柔\n天琴一曲诉千秋"','织女星所在星座，小巧但显著。包含著名的环状星云M57。织女星曾是14000年前的北极星。',[{v:'织女星',l:'主星'},{v:'M57',l:'环状星云'}],'#c8b8f0',
+[[.5,.1,6,'织女星'],[.3,.45,2.5,''],[.7,.45,2.5,''],[.25,.7,2.5,''],[.75,.7,2.5,''],[.35,.85,2,''],[.65,.85,2,'']],[[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,6]],{x:.0,y:.02,w:.2,h:.25}));
+A(C('aquila',2,'天鹰座','天鹰座 Aquila','Aquila','"河鼓三星渡银河\n天鹰展翅向牛郎"','河鼓二（牛郎星）所在星座。河鼓一二三排列像扁担，传说牛郎挑着两个孩子追织女。',[{v:'牛郎星',l:'主星'},{v:'16.7光年',l:'距离'}],'#a0e0c8',
+[[.5,.1,5.5,'牛郎/河鼓二'],[.35,.05,3,'河鼓一'],[.65,.05,3,'河鼓三'],[.4,.35,2.5,''],[.6,.35,2.5,''],[.5,.55,2.5,''],[.45,.75,2,''],[.55,.75,2,'']],[[1,0],[0,2],[0,3],[0,4],[3,5],[4,5],[5,6],[5,7]],{x:.05,y:.32,w:.22,h:.25}));
+A(C('cygnus',2,'天鹅座','天鹅座 Cygnus','Cygnus','"北十字横银河\n天鹅振翅星海中"','又称北十字。天津四光度太阳20万倍。位于银河最浓密区域。',[{v:'20万×☉',l:'天津四'},{v:'北十字',l:'别名'}],'#78c8e8',
+[[.5,.1,5,'天津四'],[.5,.4,3,''],[.25,.55,2.5,''],[.75,.55,2.5,''],[.5,.8,3,'']],[[0,1],[1,2],[1,3],[1,4]],{x:.5,y:.02,w:.28,h:.3}));
+A(C('sagittarius',2,'箕宿','人马座 Sagittarius','Sagittarius','"银河中心，在此方向\n两万六千光年外的超级黑洞"','人马座方向正对银河系中心。银心距地球26000光年，中心是质量太阳400万倍的超大黑洞Sgr A*。',[{v:'26000光年',l:'银心距离'},{v:'400万×☉',l:'黑洞质量'}],'#e8c878',
+[[.3,.3,3,''],[.5,.2,3,''],[.7,.3,3,''],[.2,.5,3,''],[.5,.45,3.5,'银心方向'],[.8,.5,3,''],[.4,.7,2.5,''],[.6,.7,2.5,'']],[[0,1],[1,2],[3,4],[4,5],[0,3],[2,5],[4,6],[4,7]],{x:.62,y:.55,w:.35,h:.32}));
+A(C('north_america',2,'北美洲星云','North America Nebula','NGC 7000','"形如北美大陆的星云\n在天鹅座翼下绽放"','距2200光年，因形状酷似北美洲大陆得名。位于天津四附近，是银河中最大的发射星云之一。',[{v:'2200光年',l:'距离'},{v:'天鹅翼下',l:'位置'}],'#d89090',[[.5,.5,3,'']],[],{x:.7,y:.25,w:.12,h:.1},1));
+A(C('scorpius_tail',2,'尾宿','天蝎尾 Shaula','Scorpius (tail)','"蝎尾双星如钩\n划破南天星海"','尾宿八（天蝎λ）是蝎尾最亮星，距约570光年。天蝎座的S形弯曲尾部是南天最美的星座轮廓之一。',[{v:'570光年',l:'尾宿八'},{v:'S形',l:'尾部弯曲'}],'#f0b0a0',
+[[.2,.15,3,''],[.35,.3,2.5,''],[.5,.42,2.5,''],[.6,.55,2.5,''],[.65,.7,3,''],[.55,.82,3.5,'尾宿八'],[.65,.92,3,'']],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],{x:.82,y:.6,w:.16,h:.35}));
 
-orion:{id:'orion',ph:1,nm:'参宿',wn:'猎户座 Orion',lt:'Orion',
-pm:'"人生不相见，动如参与商"\n— 杜甫《赠卫八处士》',
-ds:'冬夜最壮观的星座。参宿四（红超巨星，直径太阳764倍）与参宿七（蓝超巨星）形成红蓝对比。腰带三星下方悬挂猎户座大星云M42。',
-da:[{v:'764×太阳',l:'参宿四'},{v:'0.12等',l:'参宿七'},{v:'腰带三星',l:'标志'}],
-co:'#5b8bd4',
-st:[[.3,.05,6,'参宿四'],[.72,.08,4.5,'参宿一'],[.25,.3,4,'参宿五'],[.75,.28,4,'参宿六'],[.4,.48,4.5,'参宿二'],[.52,.48,4.5,'参宿三'],[.64,.48,4.5,''],[.18,.9,5.5,'参宿七'],[.82,.85,4,'']],
-ln:[[0,2],[1,3],[2,4],[3,6],[4,5],[5,6],[2,7],[3,8]]},
+// ===== PHASE 3: 终章·星辰大海 (10) =====
+A(C('andromeda',3,'仙女座星系','M31 Andromeda','Messier 31','"举头望去那团朦胧的光\n是254万年前出发的信"','距254万光年，含一万亿颗恒星。肉眼最远天体。45亿年后与银河碰撞。',[{v:'254万光年',l:'距离'},{v:'1万亿颗',l:'恒星'}],'#c0b0e0',[[.5,.5,4.5,'']],[],{x:.58,y:.02,w:.2,h:.12},1));
+A(C('alpha_cen',3,'南门二','Alpha Centauri','α Centauri','"最近的远方\n也有四年光的距离"','距太阳最近恒星系统4.37光年。三合星。星际旅行第一站。',[{v:'4.37光年',l:'距离'},{v:'三合星',l:'系统'}],'#f0d890',
+[[.35,.35,5,'南门二A'],[.65,.42,4,'南门二B'],[.52,.72,2.5,'比邻星']],[[0,1]],{x:.0,y:.62,w:.22,h:.18}));
+A(C('four_sym',3,'四象','二十八宿','Four Symbols','"东苍龙，西白虎\n南朱雀，北玄武"','中国古代天文最宏大体系。二十八宿分四组。',[{v:'28宿',l:'组成'},{v:'4×7',l:'结构'}],'#e8c36a',
+[[.15,.3,3.5,'青龙'],[.85,.3,3.5,'白虎'],[.5,.08,3.5,'朱雀'],[.5,.92,3.5,'玄武']],[],{x:.2,y:.2,w:.42,h:.42}));
+A(C('pegasus',3,'飞马座','飞马座 Pegasus','Pegasus','"秋夜大四边\n天马行空驰星原"','飞马座大四边形是秋季星空最显著标志。四颗二等星围成近正方形，是寻找其他秋季星座的起点。',[{v:'大四边形',l:'标志'},{v:'秋季',l:'最佳观测'}],'#a8c8a0',
+[[.2,.2,3.5,''],[.8,.2,3.5,''],[.8,.8,3.5,''],[.2,.8,3.5,''],[.05,.5,2.5,''],[.95,.5,2.5,'']],[[0,1],[1,2],[2,3],[3,0],[3,4],[1,5]],{x:.55,y:.38,w:.32,h:.22}));
+A(C('perseus',3,'英仙座','英仙座 Perseus','Perseus','"大陵五暗明交替\n恶魔之星眨眼间"','大陵五（英仙β）是最著名的食变星，每2.87天亮度周期变化。英仙座流星雨8月活跃。',[{v:'2.87天',l:'大陵五周期'},{v:'8月',l:'流星雨'}],'#90c0d8',
+[[.5,.08,4,''],[.45,.28,3,''],[.55,.28,3,''],[.35,.48,3.5,'大陵五'],[.6,.5,2.5,''],[.3,.7,2.5,''],[.55,.75,2.5,'']],[[0,1],[0,2],[1,3],[2,4],[3,5],[4,6]],{x:.38,y:.02,w:.2,h:.2}));
+A(C('carina',3,'船底座','船底座 Carina','Carina','"老人星出，天下太平\n南极仙翁的化身"','老人星（船底α）是全天第二亮恒星，视星等-0.74。中国古代以其出现预兆太平。距310光年。',[{v:'-0.74等',l:'老人星'},{v:'第二亮',l:'全天排名'}],'#f0c0a0',
+[[.5,.2,6,'老人星'],[.3,.45,2.5,''],[.7,.45,2.5,''],[.2,.7,2.5,''],[.5,.65,2.5,''],[.8,.7,2.5,'']],[[0,1],[0,2],[1,3],[1,4],[2,4],[2,5]],{x:.0,y:.82,w:.3,h:.16}));
+A(C('triangulum',3,'三角座星系','M33 Triangulum','Messier 33','"银河系的小邻居\n三百万光年外的涡状光"','距约300万光年，本星系群第三大星系。比仙女座暗但更活跃地形成恒星。',[{v:'300万光年',l:'距离'},{v:'本星系群',l:'成员'}],'#a0a8d0',[[.5,.5,3,'']],[],{x:.82,y:.02,w:.14,h:.1},1));
+A(C('canes_venatici',3,'猎犬座','猎犬座 Canes Venatici','Canes Venatici','"常陈一照北天\n守望大熊的忠犬"','包含著名的涡状星系M51（草帽星系的邻居）。常陈一是一颗美丽的双星。',[{v:'M51',l:'涡状星系'},{v:'双星',l:'常陈一'}],'#b8d0a8',
+[[.4,.3,4,'常陈一'],[.65,.6,3,'']],[[0,1]],{x:.42,y:.6,w:.18,h:.12}));
+A(C('corona',3,'北冕座','北冕座 Corona Borealis','Corona Borealis','"七星如冠，璀璨天际\n宝石皇冠悬于牧夫旁"','由七颗星排成半圆弧形的小星座，形如皇冠。贯索四（北冕α）又称"宝石星"。',[{v:'半圆弧',l:'形状'},{v:'皇冠',l:'含义'}],'#e0c8f0',
+[[.1,.5,3,''],[.25,.25,3,''],[.45,.12,3.5,'贯索四'],[.65,.18,3,''],[.8,.35,3,''],[.88,.55,2.5,'']],[[0,1],[1,2],[2,3],[3,4],[4,5]],{x:.72,y:.6,w:.26,h:.16}));
+A(C('nannan',3,'楠楠座','Constellation Nannan','✦ 为你命名的星座 ✦','"纵使星辰千万颗\n不及你眉间一点光"','这个星座不存在于任何星图——由你亲手摘下的星辰汇聚而成。宇宙有两万亿个星系，但只有一个星座以你命名。',[{v:'唯一',l:'发现者'},{v:'今夜',l:'命名'},{v:'∞',l:'亮度'}],'#ff9ecd',
+[[.18,.3,3.5,''],[.3,.12,4,''],[.48,.18,4.5,''],[.66,.1,3.5,''],[.82,.26,4,''],[.76,.5,3.5,''],[.5,.56,5,''],[.2,.6,3.5,''],[.36,.78,4,''],[.64,.72,3.5,'']],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[6,8],[6,9]],{x:.15,y:.72,w:.55,h:.26}));
+CON.nannan.hd=1;
 
-scorpius:{id:'scorpius',ph:1,nm:'心宿',wn:'天蝎座 Scorpius',lt:'Scorpius',
-pm:'"七月流火，九月授衣"\n— 《诗经·豳风》',
-ds:'心宿二"大火"，红超巨星，直径太阳680倍。"七月流火"是大火星西沉预示秋至。参商永不同现，故喻永别。',
-da:[{v:'680×太阳',l:'心宿二'},{v:'550光年',l:'距离'},{v:'1.06等',l:'视星等'}],
-co:'#d46b6b',
-st:[[.15,.15,3.5,'房宿'],[.3,.28,4,''],[.5,.35,6,'心宿二'],[.65,.42,4,''],[.75,.55,3.5,''],[.82,.68,3,''],[.88,.82,3.5,'尾宿'],[.78,.9,3,'']],
-ln:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]},
-
-m42:{id:'m42',ph:1,nm:'猎户座大星云',wn:'M42 Orion Nebula',lt:'Messier 42',
-pm:'"星云深处孕新生\n万古长夜藏光明"',
-ds:'距1344光年的恒星诞生区，跨度24光年。肉眼可见为猎户腰带下方朦胧光斑。正孕育数千颗新恒星。',
-da:[{v:'1344光年',l:'距离'},{v:'24光年',l:'跨度'},{v:'肉眼可见',l:'观测'}],
-co:'#c47aba',st:[[.35,.35,4,'θ¹ Ori'],[.5,.5,3,''],[.6,.4,2.5,''],[.45,.6,2.5,'']],ln:[],nb:1},
-
-crab:{id:'crab',ph:1,nm:'天关客星',wn:'蟹状星云 Crab Nebula',lt:'Messier 1',
-pm:'"至和元年五月，客星出天关"\n— 《宋史·天文志》',
-ds:'1054年宋代记录的超新星遗迹，白昼可见23天。中心脉冲星每秒旋转30次。人类最早记录的超新星事件。',
-da:[{v:'6523光年',l:'距离'},{v:'1054年',l:'宋代记录'},{v:'30转/秒',l:'脉冲星'}],
-co:'#e8963a',st:[[.5,.5,4,'脉冲星']],ln:[],nb:1},
-
-summer_tri:{id:'summer_tri',ph:2,nm:'夏季大三角',wn:'Summer Triangle',lt:'Asterismus',
-pm:'"迢迢牵牛星，皎皎河汉女\n盈盈一水间，脉脉不得语"\n— 《古诗十九首》',
-ds:'织女星（天琴座α，25光年）、河鼓二/牛郎（天鹰座α，16.7光年）、天津四（天鹅座α，2600光年）。牛郎织女隔银河相望，中国最浪漫的星空传说。',
-da:[{v:'25光年',l:'织女星'},{v:'16.7光年',l:'牛郎星'},{v:'2600光年',l:'天津四'}],
-co:'#f0e6ff',st:[[.5,.05,6.5,'织女星'],[.15,.9,6,'河鼓二/牛郎'],[.88,.6,5.5,'天津四']],
-ln:[[0,1],[1,2],[2,0]]},
-
-winter_tri:{id:'winter_tri',ph:2,nm:'冬季大三角',wn:'Winter Triangle',lt:'Asterismus',
-pm:'"天狼一照雪生光\n参横斗转夜未央"',
-ds:'由参宿四（猎户座，红超巨星）、天狼星（大犬座α，全天最亮恒星，视星等-1.46！）、南河三（小犬座α）组成。天狼星距地球仅8.6光年，是除太阳外肉眼最亮的恒星。',
-da:[{v:'-1.46等',l:'天狼星亮度'},{v:'8.6光年',l:'天狼星距离'},{v:'红+蓝+白',l:'三色对比'}],
-co:'#8ac4e8',st:[[.5,.08,6,'参宿四'],[.2,.88,7,'天狼星'],[.82,.55,5.5,'南河三']],
-ln:[[0,1],[1,2],[2,0]]},
-
-pleiades:{id:'pleiades',ph:2,nm:'昴宿',wn:'七姐妹星团 Pleiades M45',lt:'Messier 45',
-pm:'"维天有汉，监亦有光"\n— 《诗经·小雅》',
-ds:'最著名疏散星团，距444光年。肉眼6-7颗蓝白亮星。中国称昴宿，日本称昴，希腊称七姐妹。被蓝色反射星云包裹。',
-da:[{v:'444光年',l:'距离'},{v:'~1000颗',l:'成员星'},{v:'1亿年',l:'年龄'}],
-co:'#8ab8e8',st:[[.35,.25,4.5,''],[.55,.18,4,''],[.48,.42,5,''],[.63,.48,3.5,''],[.32,.55,3.5,''],[.46,.62,3,''],[.62,.66,3,'']],
-ln:[[0,2],[1,2],[2,3],[2,4],[4,5],[3,6]],nb:1},
-
-rosette:{id:'rosette',ph:2,nm:'玫瑰星云',wn:'Rosette Nebula NGC 2237',lt:'NGC 2237',
-pm:'"五千光年外\n一朵玫瑰为星空绽放"',
-ds:'距5200光年，直径130光年。因形似盛开玫瑰得名。中心年轻恒星紫外辐射雕琢出花瓣结构。',
-da:[{v:'5200光年',l:'距离'},{v:'130光年',l:'直径'},{v:'玫瑰形',l:'外观'}],
-co:'#d46b7e',st:[[.5,.5,4,'NGC 2244']],ln:[],nb:1},
-
-andromeda:{id:'andromeda',ph:3,nm:'仙女座星系',wn:'M31 Andromeda Galaxy',lt:'Messier 31',
-pm:'"举头望去那团朦胧的光\n是254万年前出发的信"',
-ds:'距254万光年，含一万亿颗恒星。肉眼最远天体——你看到的光出发时人类尚未出现。45亿年后与银河碰撞合并。',
-da:[{v:'254万光年',l:'距离'},{v:'1万亿颗',l:'恒星'},{v:'45亿年后',l:'碰撞'}],
-co:'#b8a8d8',st:[[.5,.5,5,'M31核心']],ln:[],nb:1},
-
-alpha_cen:{id:'alpha_cen',ph:3,nm:'南门二',wn:'半人马座α Alpha Centauri',lt:'α Centauri',
-pm:'"最近的远方\n也有四年光的距离"',
-ds:'距太阳最近恒星系统，4.37光年。三合星，比邻星已发现系外行星。人类走出太阳系的第一站。',
-da:[{v:'4.37光年',l:'距离'},{v:'三合星',l:'系统'},{v:'第一站',l:'星际旅行'}],
-co:'#f0d080',st:[[.35,.38,5.5,'南门二A'],[.65,.45,4.5,'南门二B'],[.52,.72,3,'比邻星']],
-ln:[[0,1]]},
-
-four_sym:{id:'four_sym',ph:3,nm:'四象',wn:'Four Symbols / 二十八宿',lt:'Quattuor Symbola',
-pm:'"东苍龙，西白虎\n南朱雀，北玄武\n四象拱卫，天地运行"',
-ds:'中国古代天文最宏大体系。赤道二十八宿分四组，各以神兽命名：东方青龙、北方玄武、西方白虎、南方朱雀。',
-da:[{v:'28宿',l:'组成'},{v:'4×7',l:'结构'},{v:'赤道带',l:'分布'}],
-co:'#e8c36a',st:[[.15,.25,4,'青龙·东'],[.85,.25,4,'白虎·西'],[.5,.08,4,'朱雀·南'],[.5,.92,4,'玄武·北']],
-ln:[]},
-
-nannan:{id:'nannan',ph:3,hd:1,nm:'楠楠座',wn:'Constellation Nannan',lt:'✦ 为你命名的星座 ✦',
-pm:'"纵使星辰千万颗\n不及你眉间一点光"',
-ds:'这个星座不存在于任何星图——由今夜你亲手摘下的每一颗星辰汇聚而成。宇宙有两万亿个星系，但只有一个星座以你命名。',
-da:[{v:'唯一',l:'发现者'},{v:'今夜',l:'命名'},{v:'∞',l:'亮度'}],
-co:'#ff9ecd',st:[[.18,.3,4,''],[.3,.12,4.5,''],[.48,.18,5,''],[.66,.1,4,''],[.82,.26,4.5,''],[.76,.5,4,''],[.5,.56,5.5,''],[.2,.6,4,''],[.36,.78,4.5,''],[.64,.72,4,'']],
-ln:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[6,8],[6,9]]},
-};
-
-// Phase constellation lists (order = display rotation order)
 const phC=[
-['bigdipper','polaris'],
-['orion','scorpius','m42','crab'],
-['summer_tri','winter_tri','pleiades','rosette'],
-['andromeda','alpha_cen','four_sym','nannan']];
-
-const PH=[
-{n:'序章',s:'北极指路',dur:12,spd:55,rt:.85,mx:6,sp:.05,sky:['#0e1330','#0a0a14']},
-{n:'第二章',s:'参商之夜',dur:12,spd:78,rt:.6,mx:8,sp:.12,sky:['#14103a','#0a0a14']},
-{n:'第三章',s:'银河横渡',dur:12,spd:100,rt:.45,mx:10,sp:.15,sky:['#0d1535','#0a0a14'],mw:1},
-{n:'终章',s:'星辰大海',dur:16,spd:125,rt:.35,mx:13,sp:.2,sky:['#120e2a','#0a0a14']}];
-
-const ST={g:{c:'#e8c36a',g:'rgba(232,195,106,.5)',p:10},p:{c:'#d4727e',g:'rgba(212,114,126,.5)',p:12},j:{c:'#6abfaa',g:'rgba(106,191,170,.5)',p:12},b:{c:'#5b8bd4',g:'rgba(91,139,212,.5)',p:14},mo:{c:'#e8e0d0',g:'rgba(232,224,208,.5)',p:20,s:1},he:{c:'#c97b84',g:'rgba(201,123,132,.5)',p:25,s:1},la:{c:'#e8963a',g:'rgba(232,150,58,.6)',p:30,s:1}};
-const coPo=['','','星光点点','月映清辉','繁星入怀','银河倾泻','星汉灿烂','天河倒挂','星辰漫天','万象星罗'];
+['bigdipper','polaris','ursa_minor','draco','bootes'],
+['orion','scorpius','m42','crab','taurus','gemini','canis_major','monoceros'],
+['summer_tri','winter_tri','pleiades','rosette','lyra','aquila','cygnus','sagittarius','north_america','scorpius_tail'],
+['andromeda','alpha_cen','four_sym','pegasus','perseus','carina','triangulum','canes_venatici','corona','nannan']];
+const PH=[{n:'序章',s:'北极指路',dur:12,spd:55,rt:.85,mx:6,sp:.05,sky:['#0e1330','#0a0a14']},{n:'第二章',s:'参商之夜',dur:12,spd:78,rt:.6,mx:8,sp:.12,sky:['#14103a','#0a0a14']},{n:'第三章',s:'银河横渡',dur:12,spd:100,rt:.45,mx:10,sp:.15,sky:['#0d1535','#0a0a14'],mw:1},{n:'终章',s:'星辰大海',dur:16,spd:125,rt:.35,mx:13,sp:.2,sky:['#120e2a','#0a0a14']}];
+const STP={g:{c:'#e8c36a',g:'rgba(232,195,106,.5)',p:10},p:{c:'#d4727e',g:'rgba(212,114,126,.5)',p:12},j:{c:'#6abfaa',g:'rgba(106,191,170,.5)',p:12},b:{c:'#5b8bd4',g:'rgba(91,139,212,.5)',p:14},mo:{c:'#e8e0d0',g:'rgba(232,224,208,.5)',p:20,s:1},he:{c:'#c97b84',g:'rgba(201,123,132,.5)',p:25,s:1},la:{c:'#e8963a',g:'rgba(232,150,58,.6)',p:30,s:1}};
+const coNm=['','','星光点点','月映清辉','繁星入怀','银河倾泻','星汉灿烂','天河倒挂','星辰漫天','万象星罗'];
 
 // ===== STARFIELD =====
-class SF{constructor(c,n=150){this.c=c;this.s=[];this.sh=[];this.st=0;for(let i=0;i<n;i++)this.s.push({x:rn(0,W()),y:rn(0,H()),r:rn(.4,1.8),sp:rn(.5,2),ph:rn(0,6.28),c:pk(['#fff','#fff','#fff','#e8c36a','#d4727e','#6abfaa'])});}
-update(dt,t){this.st-=dt;if(this.st<=0){this.st=rn(2,5);this.sh.push({x:rn(0,W()),y:rn(0,H()*.3),vx:rn(200,400)*(Math.random()>.5?1:-1),vy:rn(100,250),l:1,d:rn(.8,1.5),le:rn(40,100)});}for(let i=this.sh.length-1;i>=0;i--){const s=this.sh[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=s.d*dt;if(s.l<=0)this.sh.splice(i,1);}}
-draw(t){const c=this.c;this.s.forEach(s=>{const a=.25+.55*Math.sin(t*s.sp+s.ph);c.globalAlpha=a;c.fillStyle=s.c;c.beginPath();c.arc(s.x,s.y,s.r,0,6.28);c.fill();if(s.r>1.3){c.globalAlpha=a*.25;c.strokeStyle=s.c;c.lineWidth=.5;c.beginPath();c.moveTo(s.x-s.r*3,s.y);c.lineTo(s.x+s.r*3,s.y);c.moveTo(s.x,s.y-s.r*3);c.lineTo(s.x,s.y+s.r*3);c.stroke();}});
-this.sh.forEach(s=>{const a=Math.atan2(s.vy,s.vx);c.globalAlpha=s.l*.8;const g=c.createLinearGradient(s.x,s.y,s.x-Math.cos(a)*s.le,s.y-Math.sin(a)*s.le);g.addColorStop(0,'rgba(232,195,106,.9)');g.addColorStop(1,'rgba(232,195,106,0)');c.strokeStyle=g;c.lineWidth=2;c.beginPath();c.moveTo(s.x,s.y);c.lineTo(s.x-Math.cos(a)*s.le,s.y-Math.sin(a)*s.le);c.stroke();c.fillStyle='#fff';c.globalAlpha=s.l;c.beginPath();c.arc(s.x,s.y,2,0,6.28);c.fill();});c.globalAlpha=1;}}
+class SF{constructor(c,n=140){this.c=c;this.s=[];this.sh=[];this.st=0;for(let i=0;i<n;i++)this.s.push({x:rn(0,W()),y:rn(0,H()),r:rn(.4,1.8),sp:rn(.5,2),ph:rn(0,6.28),c:pk(['#fff','#fff','#e8e0ff','#e8c36a','#d4727e'])});}
+update(dt){this.st-=dt;if(this.st<=0){this.st=rn(2,5);this.sh.push({x:rn(0,W()),y:rn(0,H()*.3),vx:rn(200,400)*(Math.random()>.5?1:-1),vy:rn(100,250),l:1,d:rn(.8,1.5),le:rn(40,100)});}for(let i=this.sh.length-1;i>=0;i--){const s=this.sh[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=s.d*dt;if(s.l<=0)this.sh.splice(i,1);}}
+draw(t){const c=this.c;this.s.forEach(s=>{const a=.3+.5*Math.sin(t*s.sp+s.ph);c.globalAlpha=a;c.fillStyle=s.c;c.beginPath();c.arc(s.x,s.y,s.r,0,6.28);c.fill();if(s.r>1.3){c.globalAlpha=a*.2;c.strokeStyle=s.c;c.lineWidth=.5;c.beginPath();c.moveTo(s.x-s.r*3,s.y);c.lineTo(s.x+s.r*3,s.y);c.moveTo(s.x,s.y-s.r*3);c.lineTo(s.x,s.y+s.r*3);c.stroke();}});
+this.sh.forEach(s=>{const ag=Math.atan2(s.vy,s.vx);c.globalAlpha=s.l*.8;const g=c.createLinearGradient(s.x,s.y,s.x-Math.cos(ag)*s.le,s.y-Math.sin(ag)*s.le);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'transparent');c.strokeStyle=g;c.lineWidth=1.5;c.beginPath();c.moveTo(s.x,s.y);c.lineTo(s.x-Math.cos(ag)*s.le,s.y-Math.sin(ag)*s.le);c.stroke();});c.globalAlpha=1;}}
 
-// ===== DRAW CONSTELLATION (shared for bg and card) =====
-function drawCon(ctx,c,ox,oy,sw,sh,alpha,lit,bigMode){
-  const m=bigMode?30:10;
-  const sx=i=>ox+m+c.st[i][0]*(sw-m*2);
-  const sy=i=>oy+m+c.st[i][1]*(sh-m*2);
-  // Nebula glow
-  if(c.nb&&lit){const cx=ox+sw*.5,cy=oy+sh*.5,nr=Math.min(sw,sh)*.45;
-  const g=ctx.createRadialGradient(cx,cy,0,cx,cy,nr);g.addColorStop(0,c.co+'30');g.addColorStop(.5,c.co+'12');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(cx-nr,cy-nr,nr*2,nr*2);}
-  // Lines
-  ctx.strokeStyle=c.co;ctx.lineWidth=bigMode?1.8:1;ctx.globalAlpha=alpha*(lit?.7:.4);
+// ===== DRAW CONSTELLATION =====
+function drawCon(ctx,c,ox,oy,sw,sh,opts){
+  const lit=opts.lit,al=opts.alpha||1,lbl=opts.labels,m=8;
+  const sx=i=>ox+m+c.st[i][0]*(sw-m*2),sy=i=>oy+m+c.st[i][1]*(sh-m*2);
+  if(c.nb&&lit){const cx=ox+sw*.5,cy=oy+sh*.5,nr=Math.min(sw,sh)*.5;
+  const g=ctx.createRadialGradient(cx,cy,nr*.1,cx,cy,nr);g.addColorStop(0,c.co+'40');g.addColorStop(.5,c.co+'18');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(cx-nr,cy-nr,nr*2,nr*2);}
+  // Lines in constellation color
+  ctx.lineWidth=lit?2:1;ctx.globalAlpha=al*(lit?.65:.12);
+  ctx.strokeStyle=lit?c.co:'rgba(200,210,230,.3)';
   c.ln.forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(sx(a),sy(a));ctx.lineTo(sx(b),sy(b));ctx.stroke();});
   // Stars
-  c.st.forEach((s,i)=>{const px=sx(i),py=sy(i),r=s[2]*(bigMode?1.3:1)*(lit?1:.5);
-  ctx.globalAlpha=alpha*(lit?1:.3);ctx.fillStyle=c.co;ctx.shadowColor=lit?c.co:'transparent';ctx.shadowBlur=lit?r*3:0;
-  ctx.beginPath();ctx.arc(px,py,r,0,6.28);ctx.fill();
-  if(lit&&r>3){ctx.globalAlpha=alpha*.6;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,r*.35,0,6.28);ctx.fill();}
-  // Star name label in big mode
-  if(bigMode&&s[3]&&lit){ctx.shadowBlur=0;ctx.globalAlpha=alpha*.55;ctx.font=(Math.max(10,11))+'px "ZCOOL XiaoWei"';ctx.fillStyle='rgba(232,224,208,.7)';ctx.textAlign='center';ctx.fillText(s[3],px,py+r+14);}
-  });ctx.shadowBlur=0;ctx.globalAlpha=1;
-}
+  c.st.forEach((s,i)=>{const px=sx(i),py=sy(i),r=s[2]*(lit?1.2:.5);
+  if(lit){ctx.globalAlpha=al*.35;const g=ctx.createRadialGradient(px,py,0,px,py,r*3.5);g.addColorStop(0,c.co+'50');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(px-r*3.5,py-r*3.5,r*7,r*7);
+  ctx.globalAlpha=al*.85;ctx.fillStyle=c.co;ctx.beginPath();ctx.arc(px,py,r,0,6.28);ctx.fill();
+  ctx.globalAlpha=al;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,r*.4,0,6.28);ctx.fill();
+  }else{ctx.globalAlpha=al*.2;ctx.fillStyle='rgba(200,210,230,.5)';ctx.beginPath();ctx.arc(px,py,r,0,6.28);ctx.fill();}
+  if(lbl&&s[3]&&lit){ctx.globalAlpha=al*.55;ctx.font='10px "ZCOOL XiaoWei"';ctx.fillStyle='rgba(232,224,208,.7)';ctx.textAlign='center';ctx.fillText(s[3],px,py+r+12);}});
+  ctx.globalAlpha=1;}
 
-// ===== CARD DRAWING =====
-function drawCC(c){
-  const cv=$('ccv'),cw=cv.parentElement.clientWidth,ch=cv.parentElement.clientHeight;
-  cv.width=cw*dpr;cv.height=ch*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
-  x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,0,cw,ch);
-  drawCon(x,c,0,0,cw,ch,1,true,true);
-}
+function drawCardCon(c){const cv=$('ccv'),wrap=cv.parentElement,cw=wrap.clientWidth||350,ch=wrap.clientHeight||180;
+cv.width=cw*dpr;cv.height=ch*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+x.fillStyle='#080810';x.fillRect(0,0,cw,ch);
+for(let i=0;i<35;i++){x.globalAlpha=rn(.12,.35);x.fillStyle='#fff';x.beginPath();x.arc(rn(0,cw),rn(0,ch),rn(.3,1.2),0,6.28);x.fill();}x.globalAlpha=1;
+drawCon(x,c,18,10,cw-36,ch-20,{lit:true,alpha:1,labels:true});}
 
-// ===== GAME STATE =====
-let G=null,gx,gSF,litC=new Set(),cardOn=false,paused=false;
-let bgConIdx=0,bgConAlpha=0,bgConFade='in',bgConTimer=0;
-
-function beginGame(){
-  sw('game');gx=sC($('gc'));gSF=new SF(gx,130);
-  $('cls').innerHTML='';litC=new Set();cardOn=false;paused=false;
-  bgConIdx=0;bgConAlpha=0;bgConFade='in';bgConTimer=0;
-  $('pov').classList.remove('on');$('pbtn').textContent='❚❚';
-  G={sc:0,co:0,mc:0,cat:0,mis:0,tm:52,mt:52,ph:0,pt:0,stars:[],pa:[],rp:[],scd:0,run:true,last:performance.now()};
-  $('hs').textContent='0';$('ht').textContent='52';$('hco').classList.remove('show');
-  $('hp').textContent='序章 · 北极指路';$('tb').style.width='100%';
-  annP(0);requestAnimationFrame(gLoop);
-}
-function annP(i){const p=PH[i];$('pat').textContent=p.n;$('pas').textContent=p.s;const e=$('pa');e.classList.remove('show');void e.offsetWidth;e.classList.add('show');$('hp').textContent=p.n+' · '+p.s;bgConIdx=0;bgConAlpha=0;bgConFade='in';bgConTimer=0;}
-
-// ===== PAUSE =====
-function togglePause(){
-  if(cardOn)return;
-  paused=!paused;
-  $('pov').classList.toggle('on',paused);
-  $('pbtn').textContent=paused?'▶':'❚❚';
-  // Show/hide clickable labels for lit constellations
-  $('cls').innerHTML='';
-  if(paused){
-    for(let p=0;p<=G.ph;p++){(phC[p]||[]).forEach(id=>{
-      const c=CON[id];if(c.hd||!litC.has(id))return;
-      const el=document.createElement('div');el.className='clk-label vis';
-      el.innerHTML='<span>'+c.nm+'</span>';
-      // Position at center of constellation area
-      const area=getConArea(id);
-      el.style.left=(area.cx-30)+'px';el.style.top=(area.cy-12)+'px';
-      el.onclick=()=>openC(id);$('cls').appendChild(el);
-    });}
-  }
-}
-function getConArea(id){
-  // The currently displayed constellation uses center screen, others use small positions
-  const cons=(phC[G.ph]||[]).filter(i=>!CON[i].hd);
-  const idx=cons.indexOf(id);
-  const cur=bgConIdx%cons.length;
-  if(idx===cur){return{cx:W()*.5,cy:H()*.45};}
-  // For non-displayed constellations, approximate position
-  return{cx:W()*(0.15+idx*0.2),cy:H()*.8};
-}
-
-// ===== CARD =====
+// ===== GAME =====
+let G,gx,gSF,litC=new Set(),cardOn=false,paused=false;
+function beginGame(){sw('game');gx=sC($('gc'));gSF=new SF(gx,140);
+$('cls').innerHTML='';litC=new Set();cardOn=false;paused=false;
+$('pov').classList.remove('on');$('pbtn').textContent='❚❚';
+G={sc:0,co:0,mc:0,cat:0,mis:0,tm:52,mt:52,ph:0,pt:0,stars:[],pa:[],rp:[],scd:0,run:true,last:performance.now()};
+$('hs').textContent='0';$('ht').textContent='52';$('hco').classList.remove('show');$('hp').textContent='序章 · 北极指路';$('tb').style.width='100%';
+annP(0);requestAnimationFrame(gLoop);}
+function annP(i){$('pat').textContent=PH[i].n;$('pas').textContent=PH[i].s;const e=$('pa');e.classList.remove('show');void e.offsetWidth;e.classList.add('show');$('hp').textContent=PH[i].n+' · '+PH[i].s;}
+function togglePause(){if(cardOn)return;paused=!paused;$('pov').classList.toggle('on',paused);$('pbtn').textContent=paused?'▶':'❚❚';
+$('cls').innerHTML='';if(paused){litC.forEach(id=>{const c=CON[id];if(!c||c.hd)return;const el=document.createElement('div');el.className='clab';el.innerHTML='<span>'+c.nm+'</span>';
+const p=c.ps;el.style.left=(p.x*W()+p.w*W()*.5-30)+'px';el.style.top=(p.y*H()+p.h*H()*.5-12)+'px';el.onclick=()=>openC(id);$('cls').appendChild(el);});}}
 function openC(id){const c=CON[id];if(!c)return;cardOn=true;
 $('ct').textContent=c.nm;$('cl2').textContent=c.wn+' · '+c.lt;$('cp').textContent=c.pm;$('cd').textContent=c.ds;
 $('cda').innerHTML='';(c.da||[]).forEach(d=>{const v=document.createElement('div');v.className='crd-di';v.innerHTML='<div class="crd-v">'+d.v+'</div><div class="crd-lb">'+d.l+'</div>';$('cda').appendChild(v);});
-drawCC(c);$('cov').classList.add('open');}
+$('cov').classList.add('open');requestAnimationFrame(()=>requestAnimationFrame(()=>drawCardCon(c)));}
 function closeC(){cardOn=false;$('cov').classList.remove('open');}
 
-// ===== GAME LOOP =====
-function gLoop(now){
-  if(!G||!G.run)return;
-  if(paused||cardOn){G.last=now;requestAnimationFrame(gLoop);return;}
-  const dt=Math.min((now-G.last)/1000,.05);G.last=now;const t=now/1000;
-  G.tm-=dt;if(G.tm<=0){G.tm=0;endG();return;}
-  $('ht').textContent=Math.ceil(G.tm);$('tb').style.width=(G.tm/G.mt*100)+'%';
-  // Phase
-  G.pt+=dt;const cp=PH[G.ph];
-  if(G.pt>=cp.dur&&G.ph<PH.length-1){G.ph++;G.pt=0;annP(G.ph);}
-  const ph=PH[G.ph];
-  // Auto-light
-  const th=[3,6,10,14,18,22,26,30,35,40,45,50,55,60];
-  const allC=[].concat(...phC).filter(id=>!CON[id].hd);
-  th.forEach((t2,i)=>{if(G.cat>=t2&&i<allC.length&&CON[allC[i]].ph<=G.ph)litC.add(allC[i]);});
-  // BG constellation rotation
-  bgConTimer+=dt;
-  const rotTime=6; // seconds per constellation
-  const fadeTime=1.5;
-  if(bgConFade==='in'){bgConAlpha=Math.min(bgConAlpha+dt/fadeTime,1);if(bgConAlpha>=1)bgConFade='hold';}
-  else if(bgConFade==='hold'){if(bgConTimer>rotTime-fadeTime)bgConFade='out';}
-  else if(bgConFade==='out'){bgConAlpha=Math.max(bgConAlpha-dt/fadeTime,0);if(bgConAlpha<=0){bgConIdx++;bgConFade='in';bgConTimer=0;bgConAlpha=0;}}
-  if(bgConTimer>=rotTime){bgConTimer=0;}
-  // Spawn stars
-  G.scd-=dt;if(G.scd<=0&&G.stars.length<ph.mx){spawnS(ph);G.scd=ph.rt+rn(-.15,.15);}
-  updS(dt);updP(dt);updR(dt);gSF.update(dt,t);
-  // Draw
-  const c=gx;c.clearRect(0,0,W(),H());
-  const g=c.createRadialGradient(W()*.5,H()*.15,0,W()*.5,H()*.5,H());
-  g.addColorStop(0,ph.sky[0]);g.addColorStop(1,ph.sky[1]);c.fillStyle=g;c.fillRect(0,0,W(),H());
-  if(ph.mw)drawMW(c,t);
-  gSF.draw(t);
-  // Draw current bg constellation (large, centered)
-  drawBgCon(c,t);
-  drawGS(c,t);drawP(c);drawR(c);drawMt(c,t);
-  requestAnimationFrame(gLoop);
-}
+function gLoop(now){if(!G||!G.run)return;
+const dt=paused||cardOn?0:Math.min((now-G.last)/1000,.05);G.last=now;const t=now/1000;
+if(!paused&&!cardOn){G.tm-=dt;if(G.tm<=0){G.tm=0;endG();return;}
+$('ht').textContent=Math.ceil(G.tm);$('tb').style.width=(G.tm/G.mt*100)+'%';
+G.pt+=dt;const cp=PH[G.ph];if(G.pt>=cp.dur&&G.ph<PH.length-1){G.ph++;G.pt=0;annP(G.ph);}
+// Auto-light: spread 33 constellations across catch thresholds
+const allC=[].concat(...phC).filter(id=>!CON[id].hd);
+const step=Math.max(1,Math.floor(65/allC.length));
+allC.forEach((id,i)=>{if(G.cat>=(i+1)*step&&CON[id].ph<=G.ph)litC.add(id);});
+const ph=PH[G.ph];G.scd-=dt;if(G.scd<=0&&G.stars.length<ph.mx){spawnS(ph);G.scd=ph.rt+rn(-.15,.15);}
+updS(dt);updP(dt);updR(dt);}
+gSF.update(1/60);
+const c=gx,ph=PH[G.ph];c.clearRect(0,0,W(),H());
+const g=c.createRadialGradient(W()*.5,H()*.15,0,W()*.5,H()*.5,H());g.addColorStop(0,ph.sky[0]);g.addColorStop(1,ph.sky[1]);c.fillStyle=g;c.fillRect(0,0,W(),H());
+if(ph.mw)drawMW(c,t);gSF.draw(t);
+for(let p=0;p<=G.ph;p++){(phC[p]||[]).forEach(id=>{const cn=CON[id];if(cn.hd)return;const lit=litC.has(id);const ps=cn.ps;
+drawCon(c,cn,ps.x*W(),ps.y*H(),ps.w*W(),ps.h*H(),{lit,alpha:lit?.85:.18,labels:lit});});}
+drawGS(c,t);drawP(c);drawR(c);drawMt(c,t);requestAnimationFrame(gLoop);}
 
-function drawBgCon(ctx,t){
-  const cons=(phC[G.ph]||[]).filter(id=>!CON[id].hd);
-  if(!cons.length)return;
-  const idx=bgConIdx%cons.length;
-  const c=CON[cons[idx]];
-  const lit=litC.has(c.id);
-  const alpha=bgConAlpha*(lit?.4:.12);
-  // Large centered area
-  const marg=60;
-  const sw=W()-marg*2,sh=H()-marg*2;
-  drawCon(ctx,c,marg,marg+30,sw,sh,alpha,lit,true);
-  // Constellation name label
-  if(alpha>.05){
-    ctx.globalAlpha=alpha*.8;ctx.font='clamp(16px,3vw,22px) "Ma Shan Zheng"';ctx.fillStyle='#e8c36a';ctx.textAlign='center';
-    ctx.fillText(c.nm,W()*.5,H()*.92);
-    ctx.font='clamp(10px,1.5vw,13px) "Noto Serif SC"';ctx.fillStyle='rgba(232,224,208,.4)';
-    ctx.fillText(c.wn,W()*.5,H()*.92+18);
-    ctx.globalAlpha=1;
-  }
-}
+function drawMW(x,t){x.save();x.globalAlpha=.1+.03*Math.sin(t*.2);x.translate(W()*.5,H()*.5);x.rotate(-.4);const g=x.createLinearGradient(-W()*.6,0,W()*.6,0);g.addColorStop(0,'transparent');g.addColorStop(.2,'rgba(180,190,220,.35)');g.addColorStop(.5,'rgba(210,200,240,.5)');g.addColorStop(.8,'rgba(180,190,220,.35)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(-W()*.8,-H()*.18,W()*1.6,H()*.36);x.restore();x.globalAlpha=1;}
+function drawMt(x,t){x.globalAlpha=.04;x.fillStyle='#4a5580';x.beginPath();x.moveTo(0,H());x.lineTo(0,H()*.76);for(let i=0;i<=W();i+=40)x.lineTo(i,H()*.76+Math.sin(i*.005+t*.15)*20+Math.sin(i*.012)*14);x.lineTo(W(),H());x.fill();x.globalAlpha=1;}
 
-function drawMW(x,t){x.save();x.globalAlpha=.08+.02*Math.sin(t*.2);x.translate(W()*.5,H()*.5);x.rotate(-.4);
-const g=x.createLinearGradient(-W()*.6,0,W()*.6,0);g.addColorStop(0,'transparent');g.addColorStop(.2,'rgba(180,190,220,.3)');g.addColorStop(.5,'rgba(220,210,240,.6)');g.addColorStop(.8,'rgba(180,190,220,.3)');g.addColorStop(1,'transparent');
-x.fillStyle=g;x.fillRect(-W()*.8,-H()*.18,W()*1.6,H()*.36);x.restore();x.globalAlpha=1;}
-
-function drawMt(x,t){x.globalAlpha=.04+.01*Math.sin(t*.3);x.fillStyle='#4a5580';x.beginPath();x.moveTo(0,H());x.lineTo(0,H()*.74);for(let i=0;i<=W();i+=40)x.lineTo(i,H()*.74+Math.sin(i*.005+t*.15)*22+Math.sin(i*.012)*16);x.lineTo(W(),H());x.fill();x.globalAlpha=1;}
-
-// ===== FALLING STARS =====
-function spawnS(ph){let ty;if(Math.random()<ph.sp)ty=pk([ST.mo,ST.he,ST.la]);else ty=pk([ST.g,ST.p,ST.j,ST.b]);
+// ===== FALLING STARS & INPUT =====
+function spawnS(ph){let ty;if(Math.random()<ph.sp)ty=pk([STP.mo,STP.he,STP.la]);else ty=pk([STP.g,STP.p,STP.j,STP.b]);
 let sm=1;if(G.mis>4)sm=.75;if(G.mis>8)sm=.55;const sz=ty.s?rn(28,42):rn(20,36);
 G.stars.push({x:rn(40,W()-40),y:-sz,sz,sp:(ph.spd+rn(-15,15))*sm,ty,dr:rn(-20,20),rot:rn(0,6.28),rs:rn(-2,2),pu:rn(0,6.28),tr:[],tt:0});}
 function updS(dt){for(let i=G.stars.length-1;i>=0;i--){const s=G.stars[i];s.y+=s.sp*dt;s.x+=s.dr*dt;s.rot+=s.rs*dt;s.pu+=3*dt;
 if(s.x<s.sz){s.x=s.sz;s.dr=Math.abs(s.dr);}if(s.x>W()-s.sz){s.x=W()-s.sz;s.dr=-Math.abs(s.dr);}
-s.tt-=dt;if(s.tt<=0){s.tr.push({x:s.x,y:s.y,l:1});s.tt=.06;if(s.tr.length>12)s.tr.shift();}s.tr.forEach(t=>t.l-=dt*2);
+s.tt-=dt;if(s.tt<=0){s.tr.push({x:s.x,y:s.y,l:1});s.tt=.06;if(s.tr.length>12)s.tr.shift();}s.tr.forEach(t2=>t2.l-=dt*2);
 if(s.y>H()+s.sz*2){G.stars.splice(i,1);G.mis++;G.co=0;$('hco').classList.remove('show');}}}
 function drawGS(x,t){G.stars.forEach(s=>{
 s.tr.forEach(tr=>{if(tr.l<=0)return;x.globalAlpha=tr.l*.2;x.fillStyle=s.ty.c;x.beginPath();x.arc(tr.x,tr.y,s.sz*.12*tr.l,0,6.28);x.fill();});
-x.globalAlpha=1;const ps=1+.08*Math.sin(s.pu);x.save();x.translate(s.x,s.y);x.rotate(s.rot);x.scale(ps,ps);
+x.globalAlpha=1;const ps2=1+.08*Math.sin(s.pu);x.save();x.translate(s.x,s.y);x.rotate(s.rot);x.scale(ps2,ps2);
 x.shadowColor=s.ty.g;x.shadowBlur=s.sz*.7;
-if(s.ty===ST.he){x.beginPath();const z=s.sz*.4;x.moveTo(0,z*.25);x.bezierCurveTo(0,-z*.3,-z,-z*.3,-z,z*.05);x.bezierCurveTo(-z,z*.55,0,z*.9,0,z*.9);x.bezierCurveTo(0,z*.9,z,z*.55,z,z*.05);x.bezierCurveTo(z,-z*.3,0,-z*.3,0,z*.25);x.fillStyle=s.ty.c;x.fill();}
-else if(s.ty===ST.mo){const r=s.sz*.45;x.beginPath();x.arc(0,0,r,0,6.28);x.fillStyle=s.ty.c;x.fill();x.beginPath();x.arc(r*.35,-r*.1,r*.75,0,6.28);x.fillStyle='#0d1025';x.fill();}
-else if(s.ty===ST.la){const r=s.sz*.45;x.beginPath();x.ellipse(0,0,r*.7,r,0,0,6.28);x.globalAlpha=.9;x.fillStyle=s.ty.c;x.fill();const g=x.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba(255,240,200,.5)');g.addColorStop(1,'rgba(232,150,58,0)');x.fillStyle=g;x.fill();x.globalAlpha=1;x.fillStyle='#c07030';x.fillRect(-r*.3,-r-2,r*.6,4);x.fillRect(-r*.25,r-2,r*.5,4);}
-else{const r=s.sz*.5,ir=r*.42;x.beginPath();for(let i=0;i<10;i++){const rd=i%2===0?r:ir,a=i*Math.PI/5-Math.PI/2;x.lineTo(Math.cos(a)*rd,Math.sin(a)*rd);}x.closePath();x.fillStyle=s.ty.c;x.fill();x.fillStyle='rgba(255,255,255,.25)';x.beginPath();for(let i=0;i<10;i++){const rd=(i%2===0?r:ir)*.45,a=i*Math.PI/5-Math.PI/2;x.lineTo(Math.cos(a)*rd,Math.sin(a)*rd);}x.closePath();x.fill();}
+if(s.ty===STP.he){x.beginPath();const z=s.sz*.4;x.moveTo(0,z*.25);x.bezierCurveTo(0,-z*.3,-z,-z*.3,-z,z*.05);x.bezierCurveTo(-z,z*.55,0,z*.9,0,z*.9);x.bezierCurveTo(0,z*.9,z,z*.55,z,z*.05);x.bezierCurveTo(z,-z*.3,0,-z*.3,0,z*.25);x.fillStyle=s.ty.c;x.fill();}
+else if(s.ty===STP.mo){const r=s.sz*.45;x.beginPath();x.arc(0,0,r,0,6.28);x.fillStyle=s.ty.c;x.fill();x.beginPath();x.arc(r*.35,-r*.1,r*.75,0,6.28);x.fillStyle='#0d1025';x.fill();}
+else if(s.ty===STP.la){const r=s.sz*.45;x.beginPath();x.ellipse(0,0,r*.7,r,0,0,6.28);x.globalAlpha=.9;x.fillStyle=s.ty.c;x.fill();const gg=x.createRadialGradient(0,0,0,0,0,r);gg.addColorStop(0,'rgba(255,240,200,.5)');gg.addColorStop(1,'rgba(232,150,58,0)');x.fillStyle=gg;x.fill();x.globalAlpha=1;x.fillStyle='#c07030';x.fillRect(-r*.3,-r-2,r*.6,4);x.fillRect(-r*.25,r-2,r*.5,4);}
+else{const r=s.sz*.5,ir=r*.42;x.beginPath();for(let i=0;i<10;i++){const rd=i%2===0?r:ir,a2=i*Math.PI/5-Math.PI/2;x.lineTo(Math.cos(a2)*rd,Math.sin(a2)*rd);}x.closePath();x.fillStyle=s.ty.c;x.fill();x.fillStyle='rgba(255,255,255,.25)';x.beginPath();for(let i=0;i<10;i++){const rd=(i%2===0?r:ir)*.45,a2=i*Math.PI/5-Math.PI/2;x.lineTo(Math.cos(a2)*rd,Math.sin(a2)*rd);}x.closePath();x.fill();}
 x.shadowBlur=0;x.restore();});}
-
-// ===== INPUT =====
 function tap(cx,cy){if(!G||!G.run||paused||cardOn)return;G.rp.push({x:cx,y:cy,l:1,r:0});let hit=false;
 for(let i=G.stars.length-1;i>=0;i--){const s=G.stars[i],dx=cx-s.x,dy=cy-s.y;
 if(Math.sqrt(dx*dx+dy*dy)<s.sz*.5+28){hit=true;G.stars.splice(i,1);G.cat++;G.mis=Math.max(0,G.mis-1);G.co++;if(G.co>G.mc)G.mc=G.co;
 const m=Math.min(G.co,8),pts=s.ty.p+(m-1)*5;G.sc+=pts;$('hs').textContent=G.sc;
-if(G.co>=2){$('hco').textContent=G.co+'连 · '+coPo[Math.min(G.co,coPo.length-1)];$('hco').classList.add('show');}
+if(G.co>=2){$('hco').textContent=G.co+'连 · '+coNm[Math.min(G.co,coNm.length-1)];$('hco').classList.add('show');}
 showF(cx,cy-15,'+'+pts,s.ty.c,s.ty.s?2:1.5);
 if(G.co>=3&&G.co%3===0)showF(cx,cy-50,pk(['妙哉','善','美矣','绝佳','如梦']),s.ty.c,2);
 burst(s.x,s.y,s.ty.c,s.ty.s?20:10);
 if(s.ty.s){$('game').classList.add('shake');setTimeout(()=>$('game').classList.remove('shake'),300);}
-if(s.ty===ST.he)G.tm=Math.min(G.tm+2,G.mt);if(s.ty===ST.mo)G.tm=Math.min(G.tm+2.5,G.mt);if(s.ty===ST.la)G.tm=Math.min(G.tm+3,G.mt);
+if(s.ty===STP.he)G.tm=Math.min(G.tm+2,G.mt);if(s.ty===STP.mo)G.tm=Math.min(G.tm+2.5,G.mt);if(s.ty===STP.la)G.tm=Math.min(G.tm+3,G.mt);
 break;}}if(!hit){G.co=0;$('hco').classList.remove('show');}}
 $('gc').addEventListener('click',e=>tap(e.clientX,e.clientY));
-$('gc').addEventListener('touchstart',e=>{e.preventDefault();for(const t of e.changedTouches)tap(t.clientX,t.clientY);},{passive:false});
-
-// ===== PARTICLES & EFFECTS =====
+$('gc').addEventListener('touchstart',e=>{e.preventDefault();for(const t2 of e.changedTouches)tap(t2.clientX,t2.clientY);},{passive:false});
 function burst(x,y,co,n){for(let i=0;i<n;i++){const a=6.28/n*i+rn(-.3,.3),sp=rn(60,180);G.pa.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rn(20,60),l:1,d:rn(1,2),sz:rn(1.5,4),c:co});}}
 function updP(dt){for(let i=G.pa.length-1;i>=0;i--){const p=G.pa[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=80*dt;p.l-=p.d*dt;if(p.l<=0)G.pa.splice(i,1);}}
 function drawP(x){G.pa.forEach(p=>{x.globalAlpha=p.l*.8;x.fillStyle=p.c;x.shadowColor=p.c;x.shadowBlur=6;x.beginPath();x.arc(p.x,p.y,p.sz*p.l,0,6.28);x.fill();});x.globalAlpha=1;x.shadowBlur=0;}
 function updR(dt){for(let i=G.rp.length-1;i>=0;i--){const r=G.rp[i];r.l-=dt*2;r.r+=120*dt;if(r.l<=0)G.rp.splice(i,1);}}
-function drawR(x){G.rp.forEach(r=>{x.globalAlpha=r.l*.15;x.strokeStyle='#e8c36a';x.lineWidth=1.5;x.beginPath();x.arc(r.x,r.y,r.r,0,6.28);x.stroke();});x.globalAlpha=1;}
-function showF(x,y,t,co,sz=1.5){const e=document.createElement('div');e.className='ft';e.textContent=t;e.style.cssText='left:'+x+'px;top:'+y+'px;color:'+co+';font-size:'+sz+'rem;text-shadow:0 0 10px '+co;document.body.appendChild(e);setTimeout(()=>e.remove(),1200);}
+function drawR(x){G.rp.forEach(r=>{x.globalAlpha=r.l*.12;x.strokeStyle='#e8c36a';x.lineWidth=1.5;x.beginPath();x.arc(r.x,r.y,r.r,0,6.28);x.stroke();});x.globalAlpha=1;}
+function showF(x,y,t2,co,sz){const e=document.createElement('div');e.className='ft';e.textContent=t2;e.style.cssText='left:'+x+'px;top:'+y+'px;color:'+co+';font-size:'+(sz||1.5)+'rem;text-shadow:0 0 10px '+co;document.body.appendChild(e);setTimeout(()=>e.remove(),1200);}
 
-// ===== END & RESULT =====
+// ===== RESULT =====
 function endG(){G.run=false;$('cls').innerHTML='';setTimeout(showR,600);}
-function showR(){
-  sw('result');const rx=sC($('rv')),rSF=new SF(rx,100);
-  const pet=[];for(let i=0;i<40;i++)pet.push({x:rn(0,W()),y:rn(-H(),0),vy:rn(30,70),vx:rn(-15,15),rot:rn(0,6.28),rs:rn(-2,2),sz:rn(4,10),c:pk(['#d4727e','#e8c36a','#c97b84','#f0a0aa']),a:rn(.2,.5)});
-  const s=G.sc;let ti,rk,rc,po,se;
-  if(s>=500){ti='星河为卿倾';rk='SSS · 星辰之主';rc='rsss';po='天阶夜色凉如水，卧看牵牛织女星\n今夜星辰尽入掌，不及卿眉一点明';se='整片星河都不及你回眸一笑';}
-  else if(s>=350){ti='皓月照琼枝';rk='SS · 揽月仙人';rc='rsss';po='云母屏风烛影深，长河渐落晓星沉\n嫦娥应悔偷灵药，碧海青天夜夜心';se='连月亮都忍不住多看你一眼';}
-  else if(s>=200){ti='星辉满衣袂';rk='S · 摘星使者';rc='rss';po='迢迢牵牛星，皎皎河汉女\n纤纤擢素手，札札弄机杼';se='你的手心里藏着一整条银河';}
-  else{ti='初逢星辰夜';rk='S · 星空旅人';rc='rs2';po='星垂平野阔，月涌大江流\n初见星辰落，执灯夜未休';se='星星说，它下次会落得慢一些等你';}
-  $('rtt').textContent=ti;$('rts').textContent='拾得星辰 '+s+' · 最长 '+G.mc+'连摘 · 点亮 '+litC.size+'星座';
-  $('rtr').textContent=rk;$('rtr').className='rr '+rc;$('rtp').textContent=po;$('rtx').textContent='— '+se;
-  let st=performance.now();
-  (function rL(now){if(!$('result').classList.contains('on'))return;const t=(now-st)/1000;rx.clearRect(0,0,W(),H());
-  const g=rx.createRadialGradient(W()*.5,H()*.25,0,W()*.5,H()*.5,H());g.addColorStop(0,'#1a1f40');g.addColorStop(1,'#0a0a14');rx.fillStyle=g;rx.fillRect(0,0,W(),H());
-  rSF.update(1/60,t);rSF.draw(t);
-  pet.forEach(p=>{p.y+=p.vy/60;p.x+=p.vx/60+Math.sin(t+p.rot)*8/60;p.rot+=p.rs/60;if(p.y>H()+20){p.y=-20;p.x=rn(0,W());}
-  rx.save();rx.translate(p.x,p.y);rx.rotate(p.rot);rx.globalAlpha=p.a;rx.fillStyle=p.c;rx.beginPath();rx.ellipse(0,0,p.sz,p.sz*.6,0,0,6.28);rx.fill();rx.restore();});
-  rx.globalAlpha=1;requestAnimationFrame(rL);})(performance.now());
-}
+function showR(){sw('result');const rx=sC($('rv')),rSF=new SF(rx,100);
+const pet=[];for(let i=0;i<40;i++)pet.push({x:rn(0,W()),y:rn(-H(),0),vy:rn(30,70),vx:rn(-15,15),rot:rn(0,6.28),rs:rn(-2,2),sz:rn(4,10),c:pk(['#d4727e','#e8c36a','#c97b84','#f0a0aa']),a:rn(.2,.5)});
+const s=G.sc;let ti,rk,rc,po,se;
+if(s>=500){ti='星河为卿倾';rk='SSS · 星辰之主';rc='rsss';po='天阶夜色凉如水，卧看牵牛织女星\n今夜星辰尽入掌，不及卿眉一点明';se='整片星河都不及你回眸一笑';}
+else if(s>=350){ti='皓月照琼枝';rk='SS · 揽月仙人';rc='rsss';po='云母屏风烛影深，长河渐落晓星沉\n嫦娥应悔偷灵药，碧海青天夜夜心';se='连月亮都忍不住多看你一眼';}
+else if(s>=200){ti='星辉满衣袂';rk='S · 摘星使者';rc='rss';po='迢迢牵牛星，皎皎河汉女\n纤纤擢素手，札札弄机杼';se='你的手心里藏着一整条银河';}
+else{ti='初逢星辰夜';rk='S · 星空旅人';rc='rs2';po='星垂平野阔，月涌大江流\n初见星辰落，执灯夜未休';se='星星说，它下次会落得慢一些等你';}
+$('rtt').textContent=ti;$('rts').textContent='拾得星辰 '+s+' · 最长 '+G.mc+'连 · 点亮 '+litC.size+'/'+([].concat(...phC).filter(id=>!CON[id].hd).length)+'座';
+$('rtr').textContent=rk;$('rtr').className='rr '+rc;$('rtp').textContent=po;$('rtx').textContent='— '+se;
+let st=performance.now();
+(function rL(now){if(!$('result').classList.contains('on'))return;const t2=(now-st)/1000;rx.clearRect(0,0,W(),H());
+const g=rx.createRadialGradient(W()*.5,H()*.25,0,W()*.5,H()*.5,H());g.addColorStop(0,'#1a1f40');g.addColorStop(1,'#0a0a14');rx.fillStyle=g;rx.fillRect(0,0,W(),H());
+rSF.update(1/60);rSF.draw(t2);
+pet.forEach(p=>{p.y+=p.vy/60;p.x+=p.vx/60+Math.sin(t2+p.rot)*8/60;p.rot+=p.rs/60;if(p.y>H()+20){p.y=-20;p.x=rn(0,W());}
+rx.save();rx.translate(p.x,p.y);rx.rotate(p.rot);rx.globalAlpha=p.a;rx.fillStyle=p.c;rx.beginPath();rx.ellipse(0,0,p.sz,p.sz*.6,0,0,6.28);rx.fill();rx.restore();});
+rx.globalAlpha=1;requestAnimationFrame(rL);})(performance.now());}
 function openGallery(){litC.add('nannan');openC('nannan');}
 
 // ===== WELCOME =====
 {const wx=sC($('wc')),wSF=new SF(wx);let ws=performance.now();
-(function wL(now){if(!$('welcome').classList.contains('on'))return;const t=(now-ws)/1000;wx.clearRect(0,0,W(),H());
+(function wL(now){if(!$('welcome').classList.contains('on'))return;const t2=(now-ws)/1000;wx.clearRect(0,0,W(),H());
 const g=wx.createRadialGradient(W()*.5,H()*.2,0,W()*.5,H()*.5,H());g.addColorStop(0,'#151a3a');g.addColorStop(.5,'#0d1025');g.addColorStop(1,'#0a0a14');wx.fillStyle=g;wx.fillRect(0,0,W(),H());
-// Draw Big Dipper faintly on welcome
-drawCon(wx,CON.bigdipper,W()*.1,H()*.08,W()*.5,H()*.35,.15,true,true);
+drawCon(wx,CON.bigdipper,W()*.08,H()*.06,W()*.5,H()*.3,{lit:true,alpha:.2,labels:false});
 wx.globalAlpha=.06;wx.fillStyle='#4a5580';wx.beginPath();wx.moveTo(0,H());wx.lineTo(0,H()*.65);wx.bezierCurveTo(W()*.15,H()*.5,W()*.25,H()*.58,W()*.35,H()*.52);wx.bezierCurveTo(W()*.5,H()*.42,W()*.6,H()*.55,W()*.75,H()*.48);wx.bezierCurveTo(W()*.9,H()*.4,W()*.95,H()*.52,W(),H()*.6);wx.lineTo(W(),H());wx.fill();wx.globalAlpha=1;
-wSF.update(1/60,t);wSF.draw(t);requestAnimationFrame(wL);})(performance.now());}
-
+wSF.update(1/60);wSF.draw(t2);requestAnimationFrame(wL);})(performance.now());}
 addEventListener('resize',()=>{if($('welcome').classList.contains('on'))sC($('wc'));if($('game').classList.contains('on'))gx=sC($('gc'));if($('result').classList.contains('on'))sC($('rv'));});
 </script></body></html>
